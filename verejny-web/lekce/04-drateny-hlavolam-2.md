@@ -12,6 +12,7 @@ prehled: Obvod s bzučákem z minulé lekce dostane dráhu, očko a modul s pam�
 prehled_kdy: Skupina B 24. listopadu, skupina A 1. prosince 2026.
 prehled_nakres: hlavolam-led
 tlacitko: Návod na pokračování
+upozorneni: **Skupina A: v úterý 1. prosince si přineste rozdělaný drátěný hlavolam**, ať ho můžeme dodělat.
 ---
 
 ## Proč LED potřebuje odpor {princip}

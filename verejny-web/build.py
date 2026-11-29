@@ -11,6 +11,9 @@ třeba nápověda k zapojení, kterou si vedoucí vytiskne pro každého.
 
 Lekce bez fotek má místo `prehled_fotky` v hlavičce `prehled_nakres: jmeno`, karta pak ukáže nákres.
 
+Upozornění nahoře na stránce (třeba „přineste si…“) dá řádek `upozorneni: text` v hlavičce lekce
+nebo domu.md; až nebude potřeba, řádek se smaže.
+
 Rozpracovaná lekce má v hlavičce `zverejnit: 2026-11-03`. Do toho dne se na web nedostane,
 v náhledu (build.py --koncepty, tedy make nahled) je vidět s označením „Koncept“.
 """
@@ -273,11 +276,19 @@ def koncept(lekce):
     return f'<p class="koncept">Koncept, na webu se objeví {d.day}. {d.month}. {d.year}</p>'
 
 
+def upozorneni(meta):
+    """Výrazný rámeček s upozorněním z hlavičky, třeba co si přinést na příští kroužek."""
+    if not meta.get('upozorneni'):
+        return ''
+    return f'<p class="upozorneni" role="note">{inline(meta["upozorneni"])}</p>'
+
+
 def stranka_lekce(lekce, predchozi, dalsi, pocet_stran=None):
     _, casti = oddily(lekce['telo'])
     obsah = [f'''<div class="guide-head">
 <div class="wrap">
 {koncept(lekce)}
+{upozorneni(lekce)}
 {cislo(lekce)}
 <h1>{lekce["nazev"]}</h1>
 <p class="lead">{lekce["perex"]}</p>
@@ -402,7 +413,9 @@ def stranka_domu(lekce):
         obsah.append(f'<section class="{trida}" id="{id_}">\n<div class="wrap">\n<h2>{nadpis}</h2>\n{vnitrek}\n</div>\n</section>')
     return stranka(titulek='Bastlířská dílna', popis=meta['popis'], og_titulek='Bastlířská dílna',
                    og_popis=meta['og_popis'], og_typ='website', adresa='/', og_obrazek=obrazek_sdileni('domu'),
-                   og_alt='Bastlířská dílna, technický kroužek pro děti', obsah='\n\n'.join(obsah))
+                   og_alt='Bastlířská dílna, technický kroužek pro děti',
+                   obsah=(f'<div class="wrap">\n{upozorneni(meta)}\n</div>\n\n' if meta.get('upozorneni') else '')
+                   + '\n\n'.join(obsah))
 
 
 # --- šablona a zápis ---

@@ -372,6 +372,12 @@ ul.rules li::before { content: ""; position: absolute; left: 0.45rem; top: 1.05e
 .koncept { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border: 2px dashed var(--orange); border-radius: 999px;
   color: var(--ink); font-size: 0.9rem; font-weight: 700; }
 
+/* Upozornění nahoře na stránce, třeba co si přinést na příští kroužek */
+.upozorneni { margin: 16px 0 20px; padding: 14px 18px 14px 16px; max-width: 60ch; background: #FFF4D6;
+  border-left: 6px solid var(--spaghetti); border-radius: 10px; font-size: 1.1rem; line-height: 1.45; }
+.upozorneni strong { font-weight: 800; }
+.guide-head .upozorneni { margin-top: 0; }
+
 /* Tlačítko PDF v hlavičce návodu */
 .guide-head .dl { margin-top: 22px; }
 .jen-tisk { display: none; }
@@ -386,7 +392,7 @@ ul.rules li::before { content: ""; position: absolute; left: 0.45rem; top: 1.05e
   body { background: #fff; font-size: 10.5pt; line-height: 1.42; }
   .wrap { max-width: none; padding: 0; }
   a { color: inherit; text-decoration: none; }
-  .bar, .foot, .gallery, .koncept, .guide-head .dl, .next, #kola, .after:has(.story), .lightbox { display: none !important; }
+  .bar, .foot, .gallery, .koncept, .upozorneni, .guide-head .dl, .next, #kola, .after:has(.story), .lightbox { display: none !important; }
   .jen-tisk { display: block; }
 
   .guide-head { padding: 0 0 5mm; }

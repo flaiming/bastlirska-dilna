@@ -1,6 +1,7 @@
 ---
 popis: Technický kroužek pro děti z 3.–5. třídy. Co stavíme, návody na doma a co chystáme dál.
 og_popis: Technický kroužek pro děti z 3.–5. třídy. Co stavíme a jak si to postavit doma.
+upozorneni: **Skupina A: v úterý 1. prosince si přineste rozdělaný drátěný hlavolam**, ať ho můžeme dodělat. [Návod na dokončení](/drateny-hlavolam-2/)
 perex: Stavíme z kartonu, špejlí, špaget a gumiček. A pak zjišťujeme, proč to jede, drží nebo spadne.
 ---
 

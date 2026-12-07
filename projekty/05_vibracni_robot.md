@@ -33,7 +33,7 @@ Dítě postaví robota z kartáče, motorku s excentrem a baterie. Excentr (záv
    - kde má být motorek, aby kmitání bylo největší (obvykle na konci).
    Výsledek zapsat sem a podle něj objednat kryty na baterie.
 2. **Excentry na všechny motorky** (3D tisk, model [`modely/excentr.scad`](../modely/excentr.scad), hotová STL vedle):
-   - nejdřív vytisknout **zkušební destičku** (`excentr_zkouska.stl`, otvory 2,2–2,7 mm) a vybrat otvor, který jde na hřídel natlačit silou, ale bez praskání; hodnotu zapsat do `hridel_d` a vyexportovat excentr znovu; na naší tiskárně 2,2 mm (hřídel 1,97 mm, 7. 12. 2026);
+   - nejdřív vytisknout **zkušební destičku** (`excentr_zkouska.stl`, otvory 2,2–2,7 mm) a vybrat otvor, který jde na hřídel natlačit silou, ale bez praskání; hodnotu zapsat do `hridel_d` a vyexportovat excentr znovu; na naší tiskárně 2,15 mm (hřídel 1,97 mm; s 2,2 byl excentr na jednom motoru volný, 7. 12. 2026);
    - tisknout kolečkem dolů bez podpěr, PLA nebo PETG, 100% výplň (díl je malý, ať je těžký a pevný); 20 kusů najednou;
    - nalisovat na hřídel (podložit zadní konec hřídele, ne tlačit na motor), pro jistotu kapka vteřinového lepidla na rozhraní hřídele a náboje;
    - do jednoho otvoru v kolečku zašroubovat šroubek, který zrovna je po ruce (samořezně do plastu); **velikost excentru se ladí šroubkem a maticemi** navíc, což můžou zkoušet i děti; dva šroubky naproti sobě se vyruší;

@@ -7,7 +7,7 @@
 
 dil = "excentr";        // "excentr" nebo "zkouska" (destička s otvory na vyzkoušení lisování)
 
-hridel_d   = 2.2;       // otvor pro hřídel (změřeno 1,97 mm); 2,2 jde na zkušební destičce natlačit velmi těsně (7. 12. 2026)
+hridel_d   = 2.15;      // otvor pro hřídel (změřeno 1,97 mm); 2,2 šlo na destičce natlačit těsně, ale u jiného motoru byl excentr volný (7. 12. 2026)
 naboj_d    = 6;         // vnější průměr náboje
 naboj_h    = 6;         // délka náboje včetně kolečka (kolik se nasune na hřídel)
 kolo_d     = 18;        // průměr kolečka: 18 (menší) nebo 22 (větší, víc třese, potřebuje vyšší podložku)

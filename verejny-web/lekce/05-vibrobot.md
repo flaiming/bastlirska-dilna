@@ -117,8 +117,8 @@ Excentr je kolečko s nábojem na hřídel. Po obvodu má pět otvorů pro šrou
 
 Tiskárny tisknou malé otvory o něco menší a hřídele motorků se trochu liší. Nejdřív proto vytiskněte zkušební destičku s otvory od 2,2 do 2,7 mm a vyberte ten, který jde na hřídel natlačit silou, ale nepraskne. Tuto hodnotu nastavte v modelu pro OpenSCAD jako `hridel_d` a excentr vyexportujte. Tiskněte kolečkem dolů bez podpěr a se 100% výplní, ať je díl pevný a těžký.
 
-{{stahnout excentr_18mm.stl | Stáhnout menší excentr (STL) | kolečko 18 mm, otvor na hřídel 2,2 mm}}
-{{stahnout excentr_22mm.stl | Stáhnout větší excentr (STL) | kolečko 22 mm, otvor na hřídel 2,2 mm}}
+{{stahnout excentr_18mm.stl | Stáhnout menší excentr (STL) | kolečko 18 mm, otvor na hřídel 2,15 mm}}
+{{stahnout excentr_22mm.stl | Stáhnout větší excentr (STL) | kolečko 22 mm, otvor na hřídel 2,15 mm}}
 {{stahnout excentr_zkouska.stl | Stáhnout zkušební destičku (STL) | otvory 2,2 až 2,7 mm}}
 {{stahnout excentr.scad | Stáhnout model pro OpenSCAD | velikost kolečka i otvory jdou změnit}}
 

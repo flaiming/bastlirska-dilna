@@ -15,5 +15,6 @@ sudý týden: B
 2026-11-24 | | hlavolam: dráha a dokončení
 2026-11-17 | zrušeno | skupina A, státní svátek
 2026-12-01 | | dokončení hlavolamu
+2026-12-08 | | vibrobot
 2026-12-22 | nejisté | ještě upřesníme
 2026-12-29 | zrušeno | vánoční prázdniny

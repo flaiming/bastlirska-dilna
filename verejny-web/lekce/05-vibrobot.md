@@ -4,12 +4,12 @@ barva: blue
 nazev: Vibrobot
 popis: Robot z kartáče, kterého rozhýbe motorek se závažím. Kam pojede, záleží na štětinách, vyvážení a ozdobách.
 perex: Kartáč, motorek a šroubek jako závaží. Motorek kartáčem třese a šikmé štětiny z třesení udělají jízdu. Dva spoje k motorku si každý zapájí sám.
-kdy: termín upřesníme
+kdy: od 8. prosince 2026
 jak_dlouho: 2 hodiny
 domu: robot bez baterií, doma stačí vložit 2 tužkové baterie
-zverejnit: 2027-06-30
+zverejnit: 2026-12-07
 prehled: Z kartáče, motorku a baterií stavíme robota, který se rozjede sám. Motorek se závažím kartáčem třese a šikmé štětiny z třesení udělají jízdu. Pak ladíme, aby jel rovně.
-prehled_kdy: Termín upřesníme.
+prehled_kdy: Od 8. prosince 2026.
 prehled_nakres: vibrobot
 tlacitko: Návod na vibrobota
 ---

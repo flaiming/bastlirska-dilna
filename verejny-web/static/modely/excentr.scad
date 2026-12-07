@@ -1,32 +1,45 @@
-// Excentr pro vibrobota (karta 05): nalisuje se na hřídel 2 mm motoru z Dratek.cz,
-// do ramene se zašroubuje šroubek M3 (samořezně do plastu), případně s maticemi jako závažím.
-// Tisk naležato (hřídel svisle), bez podpěr. Export: openscad -D 'dil="excentr"' -o excentr.stl excentr.scad
+// Excentr pro vibrobota (karta 05): kolečko s nábojem, nalisuje se na hřídel 2 mm motoru z Dratek.cz.
+// Po obvodu jsou otvory pro různé šroubky (samořezně do plastu). Šroubek v jednom otvoru = závaží mimo osu.
+// Dva šroubky naproti sobě se vyruší a robot skoro netřese.
+// Tisk kolečkem dolů, náboj nahoru, bez podpěr. Dvě velikosti:
+//   openscad -D 'kolo_d=18' -o excentr_18mm.stl excentr.scad
+//   openscad -D 'kolo_d=22' -o excentr_22mm.stl excentr.scad
 
 dil = "excentr";        // "excentr" nebo "zkouska" (destička s otvory na vyzkoušení lisování)
 
-hridel_d   = 1.9;       // otvor pro hřídel 2 mm; přesnou hodnotu vybrat podle zkušební destičky
+hridel_d   = 2.2;       // otvor pro hřídel (změřeno 1,97 mm); 2,2 jde na zkušební destičce natlačit velmi těsně (7. 12. 2026)
 naboj_d    = 6;         // vnější průměr náboje
-naboj_h    = 6;         // délka náboje (kolik se nasune na hřídel)
-rameno_t   = 3;         // tloušťka ramene
-rameno_w   = 7;         // šířka ramene
-sroub_r    = 6;         // vzdálenost šroubku od osy = jak moc „excentrický“
-sroub_d    = 2.6;       // otvor pro samořezný M3 do PLA/PETG
+naboj_h    = 6;         // délka náboje včetně kolečka (kolik se nasune na hřídel)
+kolo_d     = 18;        // průměr kolečka: 18 (menší) nebo 22 (větší, víc třese, potřebuje vyšší podložku)
+kolo_t     = 3;         // tloušťka kolečka
+sroub_r    = kolo_d / 2 - 3;  // vzdálenost otvorů pro šroubky od osy = jak moc „excentrický“ (6 nebo 8 mm)
+// otvory pro samořezné šroubky do PLA/PETG, malé otvory tiskárna tiskne asi o 0,2 mm menší
+sroub_d    = [2.1,      // M2 (1,9 bylo moc těsné)
+              2.3,      // M2,5
+              2.7,      // M3
+              3.2,      // vrut 3,5
+              3.6];     // M4
+srazeni    = 0.4;       // zkosení spodních hran otvorů proti rozplácnuté první vrstvě (elephant's foot)
 
-zkouska_d  = [1.7, 1.8, 1.9, 2.0, 2.1];
+zkouska_d  = [2.2, 2.3, 2.4, 2.5, 2.6, 2.7];  // malé otvory tiskárna tiskne menší; 1,7–2,1 byly všechny těsné (7. 12. 2026)
 
 $fn = 64;
+
+// otvor průchozí výškou h, dole rozšířený zkosením
+module otvor(d, h) {
+    translate([0, 0, -1]) cylinder(d = d, h = h + 2);
+    translate([0, 0, -0.01]) cylinder(d1 = d + 2 * srazeni, d2 = d, h = srazeni);
+}
 
 module excentr() {
     difference() {
         union() {
+            cylinder(d = kolo_d, h = kolo_t);
             cylinder(d = naboj_d, h = naboj_h);
-            hull() {
-                cylinder(d = rameno_w, h = rameno_t);
-                translate([sroub_r, 0, 0]) cylinder(d = rameno_w, h = rameno_t);
-            }
         }
-        translate([0, 0, -1]) cylinder(d = hridel_d, h = naboj_h + 2);
-        translate([sroub_r, 0, -1]) cylinder(d = sroub_d, h = rameno_t + 2);
+        otvor(hridel_d, naboj_h);
+        for (i = [0 : len(sroub_d) - 1])
+            rotate(i * 360 / len(sroub_d)) translate([sroub_r, 0, 0]) otvor(sroub_d[i], kolo_t);
     }
 }
 
@@ -39,7 +52,7 @@ module zkouska() {
                 translate([i * krok, 2, 0]) cylinder(d = naboj_d, h = naboj_h);
         }
         for (i = [0 : len(zkouska_d) - 1]) {
-            translate([i * krok, 2, -1]) cylinder(d = zkouska_d[i], h = naboj_h + 2);
+            translate([i * krok, 2, 0]) otvor(zkouska_d[i], naboj_h);
             translate([i * krok, -4, 1.4])
                 linear_extrude(1) text(str(zkouska_d[i]), size = 2.2, halign = "center", valign = "center");
         }

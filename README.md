@@ -51,11 +51,12 @@ Složí `web/index.html` z `web/template.html`, hlavního přehledu, nákupního
 ## 3D modely
 
 ```sh
-openscad -D 'dil="excentr"' -o modely/excentr.stl modely/excentr.scad
+openscad -D 'kolo_d=18' -o modely/excentr_18mm.stl modely/excentr.scad
+openscad -D 'kolo_d=22' -o modely/excentr_22mm.stl modely/excentr.scad
 openscad -D 'dil="zkouska"' -o modely/excentr_zkouska.stl modely/excentr.scad
 ```
 
-Rozměry (otvor pro hřídel, poloměr závaží) se mění parametry na začátku `.scad` souboru.
+Rozměry (otvor pro hřídel, průměr kolečka, otvory na šroubky) se mění parametry na začátku `.scad` souboru.
 
 ## Použití a licence
 

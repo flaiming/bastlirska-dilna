@@ -20,7 +20,7 @@ Dítě postaví robota z kartáče, motorku s excentrem a baterie. Excentr (záv
 
 - **Kartáč:** 10× kartáč na boty (asi 15 × 5 × 4 cm, jemné štětiny) a 10× rýžák (větší, tuhé štětiny). V každé skupině půlka dětí s každým druhem, na konci srovnání.
 - **Motorek:** [DC motor 3–5 V, 17–18 000 ot/min z Dratek.cz](https://dratek.cz/arduino-platforma/2987-dc-motor-3-5v-17-18000rpm.html) (hřídel 2 mm, tělo 20 × 27 mm, 25 Kč), přilepený nebo přichycený stahovací páskou u **jednoho konce** kartáče, hřídel přesahuje přes okraj.
-- **Excentr:** 3D tištěný díl nalisovaný na hřídel ([model](../modely/excentr.scad)), v rameni zašroubovaný šroubek M3 jako závaží. Vyrábí vedoucí předem (viz příprava).
+- **Excentr:** 3D tištěný díl nalisovaný na hřídel ([model](../modely/excentr.scad)), kolečko s otvory pro různé šroubky (M2, M2,5, M3, M4, vrut 3,5), šroubek v jednom otvoru je závaží. Vyrábí vedoucí předem (viz příprava).
 - **Místo pro excentr:** hřídel **nesmí přečnívat přes okraj kartáče**. Robot se pak při nárazu do překážky odrazí a excentr se o nic nezasekne (ověřeno na prototypu 16. 10. 2026). Motor proto leží na hřbetu kartáče na **podložce**, aby se šroubek točil volně nad kartáčem: hřídel musí být výš než poloměr otáčení šroubku. Podložka: špalík, kus korku nebo 2–3 slepená víčka; výšku podle vzorku.
 - **Napájení:** kryt na 2× AA se zabudovaným vypínačem a vodiči, přilepený tavným lepidlem na hřbet kartáče. Samostatný vypínač odpadá a děti pájí **jen 2 spoje**: vodiče krytu k vývodům motorku (rozhodnuto 24. 11. 2026, pájení víc nezvládáme). Pokud vzorek s rýžákem nepojede, zkusit 3× AA (4,5 V).
 - **Zdobení:** děti robotovi dodělají oči, tykadla, ocásek. Není to jen ozdoba: každá přidaná věc mění rozložení váhy, a tím i směr jízdy (ověřeno na prototypu). Zdobení je proto součást ladění: „Přidej tykadlo vlevo, co se stane?“ Ozdoby nesmí zasahovat k excentru.
@@ -33,11 +33,11 @@ Dítě postaví robota z kartáče, motorku s excentrem a baterie. Excentr (záv
    - kde má být motorek, aby kmitání bylo největší (obvykle na konci).
    Výsledek zapsat sem a podle něj objednat kryty na baterie.
 2. **Excentry na všechny motorky** (3D tisk, model [`modely/excentr.scad`](../modely/excentr.scad), hotová STL vedle):
-   - nejdřív vytisknout **zkušební destičku** (`excentr_zkouska.stl`, otvory 1,7–2,1 mm) a vybrat otvor, který jde na hřídel natlačit silou, ale bez praskání; hodnotu zapsat do `hridel_d` a vyexportovat excentr znovu;
-   - tisknout naležato bez podpěr, PLA nebo PETG, 100% výplň (díl je malý, ať je těžký a pevný); 20 kusů najednou;
+   - nejdřív vytisknout **zkušební destičku** (`excentr_zkouska.stl`, otvory 2,2–2,7 mm) a vybrat otvor, který jde na hřídel natlačit silou, ale bez praskání; hodnotu zapsat do `hridel_d` a vyexportovat excentr znovu; na naší tiskárně 2,2 mm (hřídel 1,97 mm, 7. 12. 2026);
+   - tisknout kolečkem dolů bez podpěr, PLA nebo PETG, 100% výplň (díl je malý, ať je těžký a pevný); 20 kusů najednou;
    - nalisovat na hřídel (podložit zadní konec hřídele, ne tlačit na motor), pro jistotu kapka vteřinového lepidla na rozhraní hřídele a náboje;
-   - do ramene zašroubovat šroubek M3 o délce ověřené na vzorku (samořezně do plastu); **velikost excentru se ladí délkou šroubku a maticemi** navíc, což můžou zkoušet i děti;
-   - poloměr otáčení je asi 9,5 mm od osy: motor na podložce tak, aby osa byla aspoň 11 mm nad hřbetem kartáče.
+   - do jednoho otvoru v kolečku zašroubovat šroubek, který zrovna je po ruce (samořezně do plastu); **velikost excentru se ladí šroubkem a maticemi** navíc, což můžou zkoušet i děti; dva šroubky naproti sobě se vyruší;
+   - dvě velikosti kolečka: `excentr_18mm.stl` (otvory 6 mm od osy, hlava šroubku sahá asi 10 mm od osy, osa aspoň 11 mm nad hřbetem kartáče) a `excentr_22mm.stl` (otvory 8 mm od osy, víc třese, osa aspoň 13 mm nad kartáčem); větší zkusit hlavně u rýžáku;
    Motor má 18 000 ot/min, takže excentr musí držet pevně: krátce roztočit a zkontrolovat, že nehází.
    Záloha bez tiskárny: šroubek přilepený tavným lepidlem napříč přes odmaštěnou a zdrsněnou hřídel.
 3. Odizolovat a pocínovat konce vodičů krytů na baterie, ať se k motorku pájí snadno.
@@ -55,7 +55,7 @@ Počítáno na **18 robotů** (17 dětí + 1 rezerva).
 | Baterie AA (dílenská sada) | 2 po dobu lekce | 13 párů | Skladem (16 alkalických + 10 nabíjecích), sdílená s hlavolamem | Zůstávají v dílně, děti si je neodnášejí. Při 3× AA o polovinu víc. |
 | Šroubky různých velikostí | 1 | asi 25 | Skladem (krabička šroubků) | Na excentry; nekupovat. |
 | Tištěný excentr ([model](../modely/excentr.scad)) | 1 | 17 + 3 | Vytisknout | Nalisovat na hřídel; nahrazuje pastorek z Techfunu. |
-| Šroubky M3 různých délek + matice M3 | 1 + pár matic | asi 25 + 30 matic | Skladem (krabička šroubků), ověřit M3 | Závaží excentru; ladí se délkou a maticemi. |
+| Šroubky M2 až M4 různých délek + matice | 1 + pár matic | asi 25 + 30 matic | Skladem (krabička šroubků) | Závaží excentru; ladí se velikostí šroubku a maticemi. |
 | Tavné lepidlo | – | několik tyčinek | Skladem | Excentry dělá vedoucí předem; motor, podložku, kryt na baterie a ozdoby lepí děti. |
 | Stahovací pásky | 1–2 | 1 balení | Koupit / skladem | Pojistka motorku. |
 | Lanko | 20 cm | asi 4 m | Skladem | |

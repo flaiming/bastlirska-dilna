@@ -16,7 +16,7 @@ tlacitko: Návod na vibrobota
 
 ## Proč jede {princip}
 
-Na hřídeli motorku je excentr: kousek plastu se šroubkem, který je mimo osu. Když se motorek točí, šroubek ho tahá pořád do jiné strany a celý motorek se třese. S ním se třese i kartáč, stovkykrát za vteřinu.
+Na hřídeli motorku je excentr: plastové kolečko se šroubkem, který je mimo osu. Když se motorek točí, šroubek ho tahá pořád do jiné strany a celý motorek se třese. S ním se třese i kartáč, stovkykrát za vteřinu.
 
 Samo třesení robota nikam nepošle. Jízdu z něj udělají šikmé štětiny. Když kartáč poskočí dolů, štětiny se ohnou a odstrčí ho, jako když se lyžař odráží hůlkami. Robot proto jede na opačnou stranu, než kam míří konce štětin. Rovné štětiny ho nikam neposílají, takže se jen točí nebo poskakuje na místě.
 
@@ -41,7 +41,7 @@ Pájí se stejně jako u hlavolamu. Pravidla u páječky najdete v [návodu na d
 
 - Kartáč na boty nebo rýžák, asi 15 cm dlouhý
 - Malý motorek na 3 až 5 V s hřídelí 2 mm
-- Excentr z 3D tiskárny (model je níže) a šroubek M3, k tomu pár matic M3
+- Excentr z 3D tiskárny (model je níže) a šroubek M2 až M4, k tomu pár matic
 - Kryt na 2 tužkové baterie (AA) s vypínačem a vodiči, 2 baterie
 - Podložku pod motorek: špalík, kus korku nebo 2–3 slepená víčka
 - Tavnou pistoli a stahovací pásku
@@ -56,7 +56,7 @@ Připojte motorek na chvilku přímo k baterii. Bez excentru se jen tiše točí
 
 ### Připravte excentr
 
-Na kroužku mají motorky excentr nasazený od vedoucího. Doma: excentr natlačte na hřídel tak, že podložíte zadní konec hřídele a tlačíte na excentr. Na tělo motorku netlačte. Pro jistotu kápněte na hřídel u excentru vteřinové lepidlo. Do ramene excentru zašroubujte šroubek M3, jde to i bez matice, závit si vyřízne sám.
+Na kroužku mají motorky excentr nasazený od vedoucího. Doma: excentr natlačte na hřídel tak, že podložíte zadní konec hřídele a tlačíte na excentr. Na tělo motorku netlačte. Pro jistotu kápněte na hřídel u excentru vteřinové lepidlo. Do jednoho z otvorů v kolečku zašroubujte šroubek, který do něj pasuje. Závit si vyřízne sám.
 
 > Motorek se točí stovkykrát za vteřinu, takže excentr musí držet pevně. Krátce ho roztočte a zkontrolujte, že nehází. Kdo nemá 3D tiskárnu, přilepí šroubek tavným lepidlem napříč přes hřídel. Hřídel předtím očistěte lihem a zdrsněte smirkovým papírem.
 
@@ -93,7 +93,8 @@ Přidejte robotovi oči, tykadla nebo ocásek. Není to jen ozdoba: každá věc
 Pak zkoušejte měnit vždy jen jednu věc a dívejte se, co se stane:
 
 - posuňte motorek blíž ke kraji nebo ke středu,
-- zašroubujte delší šroubek nebo přidejte matici, excentr bude víc třást,
+- zašroubujte delší nebo tlustší šroubek nebo přidejte matici, excentr bude víc třást,
+- zašroubujte druhý šroubek do otvoru naproti, šroubky se vyruší a robot skoro přestane třást,
 - přilepte kousek plastelíny na jednu stranu kartáče,
 - prohoďte dráty u motorku.
 
@@ -112,13 +113,14 @@ Kdo dojede rovně nejdál? Kdo objede kruh? A jede líp kartáč na boty, nebo r
 
 ## Excentr z 3D tiskárny {#excentr}
 
-Excentr je malý díl s nábojem na hřídel a ramenem, do kterého se zašroubuje šroubek M3. Šroubek je 6 mm od osy. Čím delší šroubek a čím víc matic, tím víc robot třese.
+Excentr je kolečko s nábojem na hřídel. Po obvodu má pět otvorů pro šroubky, které máte zrovna po ruce: M2, M2,5, M3, M4 a vrut 3,5 mm. Kolečko je ve dvou velikostech: menší má průměr 18 mm a otvory 6 mm od osy, větší 22 mm a otvory 8 mm od osy. Větší víc třese, ale motorek pak musí ležet na vyšší podložce, osa aspoň 13 mm nad kartáčem. Čím těžší šroubek a čím víc matic, tím víc robot třese.
 
-Hřídele motorků se trochu liší. Nejdřív proto vytiskněte zkušební destičku s otvory od 1,7 do 2,1 mm a vyberte ten, který jde na hřídel natlačit silou, ale nepraskne. Tuto hodnotu nastavte v modelu pro OpenSCAD jako `hridel_d` a excentr vyexportujte. Tiskněte naležato bez podpěr a se 100% výplní, ať je díl pevný a těžký.
+Tiskárny tisknou malé otvory o něco menší a hřídele motorků se trochu liší. Nejdřív proto vytiskněte zkušební destičku s otvory od 2,2 do 2,7 mm a vyberte ten, který jde na hřídel natlačit silou, ale nepraskne. Tuto hodnotu nastavte v modelu pro OpenSCAD jako `hridel_d` a excentr vyexportujte. Tiskněte kolečkem dolů bez podpěr a se 100% výplní, ať je díl pevný a těžký.
 
-{{stahnout excentr.stl | Stáhnout excentr (STL) | otvor na hřídel 1,9 mm}}
-{{stahnout excentr_zkouska.stl | Stáhnout zkušební destičku (STL) | otvory 1,7 až 2,1 mm}}
-{{stahnout excentr.scad | Stáhnout model pro OpenSCAD | otvor, délka náboje i rameno jdou změnit}}
+{{stahnout excentr_18mm.stl | Stáhnout menší excentr (STL) | kolečko 18 mm, otvor na hřídel 2,2 mm}}
+{{stahnout excentr_22mm.stl | Stáhnout větší excentr (STL) | kolečko 22 mm, otvor na hřídel 2,2 mm}}
+{{stahnout excentr_zkouska.stl | Stáhnout zkušební destičku (STL) | otvory 2,2 až 2,7 mm}}
+{{stahnout excentr.scad | Stáhnout model pro OpenSCAD | velikost kolečka i otvory jdou změnit}}
 
 ## Zkuste dál
 

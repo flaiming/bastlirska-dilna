@@ -600,8 +600,9 @@ vibrobot = (
     + '<rect x="204" y="112" width="48" height="16" rx="2" fill="#D9B98C" stroke="#9C7442" stroke-width="1.2"/>'
     + motor_bok(200, 84)
     + '<line x1="254" y1="98" x2="266" y2="98" stroke="#7D8794" stroke-width="2.5"/>'
-    + f'<rect x="262" y="93" width="8" height="10" rx="1" fill="{EXCENTR}"/><rect x="263" y="72" width="6" height="29" rx="3" fill="{EXCENTR}"/>'
-    + '<rect x="258" y="75" width="22" height="5" fill="#9AA3AE"/><rect x="279" y="72" width="4" height="11" rx="1" fill="#7D8794"/>'
+    # kolečko excentru na konci hřídele, náboj k motorku, šroubek hlavou ven
+    + f'<rect x="257" y="93" width="11" height="10" rx="1" fill="{EXCENTR}"/><rect x="262" y="83" width="6" height="30" rx="2" fill="{EXCENTR}"/>'
+    + '<rect x="258" y="86" width="10" height="4" fill="#9AA3AE"/><rect x="268" y="83" width="4" height="10" rx="1" fill="#7D8794"/>'
     # oko a tykadlo z chlupatého drátku
     + '<path d="M62 100 C54 88 38 86 34 72 C32 64 42 62 42 70" fill="none" stroke="#E8487A" stroke-width="3.5" stroke-linecap="round"/>'
     + '<circle cx="50" cy="120" r="8" fill="#fff" stroke="#1B2B4B" stroke-width="1.5"/><circle cx="47" cy="122" r="3.5" fill="#1B2B4B"/>'
@@ -609,14 +610,19 @@ vibrobot = (
     + '<text class="lbl" x="116" y="54">jede tam</text>'
     + note(143, 96, 128, 78, 'vypínač', 'end') + note(226, 84, 214, 64, 'motorek', 'end')
     + '<text x="100" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#B7C0CB">2× AA</text>'
-    + note(281, 72, 300, 56, 'excentr') + '<text class="lbl" x="304" y="74">se šroubkem</text>'
+    + note(272, 82, 300, 56, 'excentr') + '<text class="lbl" x="304" y="74">se šroubkem</text>'
     + note(252, 122, 300, 140, 'podložka')
     + '<text class="lbl" x="150" y="193" text-anchor="middle">štětiny skloněné dozadu</text>'
 )
 
-# Excentr zepředu, měřítko 3 px na 1 mm: motor 20 × 15 mm, šroubek 6 mm od osy, opisuje kružnici asi 9,5 mm.
+# Excentr zepředu, měřítko 3 px na 1 mm: motor 20 × 15 mm, kolečko 18 mm, otvory pro šroubky 6 mm od osy.
+# Šroubek je v otvoru M3 vpravo nahoře, jeho hlava sahá asi 9,5 mm od osy.
 OSA_X, OSA_Y = 130, 110
-sroub_x, sroub_y = OSA_X + 12.7, OSA_Y - 12.7
+OTVORY = [1.9, 2.3, 2.7, 3.2, 3.6]
+def _otvor(i):
+    a = math.radians(-45 + 72 * (i - 2))
+    return OSA_X + 18 * math.cos(a), OSA_Y + 18 * math.sin(a)
+sroub_x, sroub_y = _otvor(2)
 excentr_zepredu = (
     '<line class="ground" x1="20" y1="195" x2="240" y2="195"/>'
     + ''.join(f'<line x1="{x}" y1="172" x2="{x}" y2="194" stroke="{STETINA}" stroke-width="2" stroke-linecap="round"/>'
@@ -624,26 +630,28 @@ excentr_zepredu = (
     + f'<rect x="40" y="150" width="180" height="22" rx="5" {DREVO}/><text class="hint" x="50" y="165">kartáč</text>'
     + '<rect x="100" y="132" width="60" height="18" rx="2" fill="#D9B98C" stroke="#9C7442" stroke-width="1.2"/>'
     + f'<path d="M108 87 H152 A30 30 0 0 1 152 132 H108 A30 30 0 0 1 108 87 Z" {POCINOVANE}/>'
-    + f'<circle cx="{OSA_X}" cy="{OSA_Y}" r="28.5" fill="none" stroke="{EXCENTR}" stroke-width="1.8" stroke-dasharray="5 4"/>'
-    + f'<line x1="{OSA_X}" y1="{OSA_Y}" x2="{sroub_x}" y2="{sroub_y}" stroke="{EXCENTR}" stroke-width="21" stroke-linecap="round"/>'
-    + f'<circle cx="{sroub_x}" cy="{sroub_y}" r="8" fill="#9AA3AE" stroke="#5B6577" stroke-width="1.2"/>'
-    + f'<path d="M{sroub_x - 4} {sroub_y} h8 M{sroub_x} {sroub_y - 4} v8" stroke="#5B6577" stroke-width="1.6"/>'
+    + f'<circle cx="{OSA_X}" cy="{OSA_Y}" r="27" fill="{EXCENTR}" stroke="#0E7A73" stroke-width="1.2"/>'
+    + ''.join(f'<circle cx="{_otvor(i)[0]:.1f}" cy="{_otvor(i)[1]:.1f}" r="{d * 1.5:.1f}" fill="#0B5E58"/>'
+              for i, d in enumerate(OTVORY) if i != 2)
+    + f'<circle cx="{OSA_X}" cy="{OSA_Y}" r="9" fill="#17B5AB" stroke="#0E7A73" stroke-width="1"/>'
+    + f'<circle cx="{sroub_x:.1f}" cy="{sroub_y:.1f}" r="8" fill="#9AA3AE" stroke="#5B6577" stroke-width="1.2"/>'
+    + f'<path d="M{sroub_x - 4:.1f} {sroub_y:.1f} h8 M{sroub_x:.1f} {sroub_y - 4:.1f} v8" stroke="#5B6577" stroke-width="1.6"/>'
     + f'<circle cx="{OSA_X}" cy="{OSA_Y}" r="3" fill="#1B2B4B"/>'
-    # osa musí být výš nad kartáčem, než kam dosáhne šroubek
+    # osa musí být výš nad kartáčem, než kam dosáhne kolečko se šroubkem
     + f'<line x1="{OSA_X}" y1="{OSA_Y}" x2="204" y2="{OSA_Y}" stroke="#4A5875" stroke-width="1" stroke-dasharray="3 3"/>'
     + f'<g class="dim"><line x1="200" y1="{OSA_Y}" x2="200" y2="150"/><line x1="195" y1="{OSA_Y}" x2="205" y2="{OSA_Y}"/><line x1="195" y1="150" x2="205" y2="150"/></g>'
     + '<text class="lbl" x="210" y="127">osa aspoň</text><text class="lbl" x="210" y="141">11 mm nad kartáčem</text>'
-    + note(sroub_x, sroub_y, 178, 64, 'šroubek M3 je závaží', odstup=13)
-    + note(108, 92, 80, 64, 'kudy jede šroubek', 'middle')
+    + note(sroub_x, sroub_y, 178, 64, 'šroubek je závaží', odstup=10)
+    + note(OSA_X - 19.1, OSA_Y - 19.1, 80, 64, 'kolečko excentru', 'middle')
     + note(160, 144, 238, 172, 'podložka')
 )
 
 NAKRESY.update({
  'vibrobot': svg(31, vibrobot,
-    'Hotový vibrobot z boku: na kartáči je kryt na baterie s vypínačem a na podložce motorek. Excentr se šroubkem se točí nad kartáčem a nepřečnívá přes jeho okraj.',
+    'Hotový vibrobot z boku: na kartáči je kryt na baterie s vypínačem a na podložce motorek. Kolečko excentru se šroubkem se točí nad kartáčem a nepřečnívá přes jeho okraj.',
     '0 30 360 172'),
  'vibrobot-excentr': svg(32, excentr_zepredu,
-    'Pohled zepředu na hřídel: šroubek v excentru opisuje kružnici. Podložka zvedne motorek tak, aby šroubek nikdy neškrtl o kartáč.',
+    'Pohled zepředu na hřídel: kolečko excentru má po obvodu otvory pro různé šroubky. Podložka zvedne motorek tak, aby kolečko ani šroubek nikdy neškrtly o kartáč.',
     '0 50 340 152'),
  'vibrobot-zapojeni': svg(33,
     kryt_shora(20, 52, 150, 76)

@@ -38,6 +38,7 @@ Plán kombinuje mechaniku, elektřinu, jednoduché pohony a pokusy. Jde o zásob
 17. **Objevujeme součástky III: kondenzátor a blikač** – kyblík na elektřinu, schodišťové světlo, blikač na kontaktním poli.
 18. **Vlastní plošný spoj** – dvě lekce: kreslení na cuprexit, leptání (vedoucí), pájení blikače nebo světýlka (rozvíjí téma 11).
 19. **Tepelní detektivové** – termokamera k mobilu: stopy a tajné zprávy teplem, sklo a igelit, lesklé věci, dílna pod kamerou (horký vrut, vrtačka v provozu), teplo z tření a chemie (ohřívač rukou, studicí sáček); soutěž „zachraň kostku ledu“ s izolanty.
+20. **Katapult ze špejlí a gumiček** – rám z kartonu, rameno na ose, gumička jako pružina; střelba papírových a alobalových koulí do kelímků, měnit vždy jen jednu věc.
 
 U vibrobotů stojí za vyzkoušení kartáčkový robot, robot na šikmých nožkách, kreslící varianta nebo jednoduchý 3D tištěný podvozek. Předtištěná základna může dětem usnadnit stavbu, ale prostor pro změny mají tvořit nožky, vyvážení a umístění motorku. Konkrétní podobu lekce ještě vybrat.
 
@@ -45,7 +46,7 @@ Podrobné návody vznikají postupně ve složce [projekty](projekty/README.md).
 
 ### Vyřazené návrhy
 
-Z původního zásobníku jsme vyřadili **elektromagnetický jeřáb, katapult, telegraf, mechanický automat a loďku na gumičku**. Balónkové pokusy jsme naopak přidali. Původní seznam 16 nápadů proto není aktuální osnovou.
+Z původního zásobníku jsme vyřadili **elektromagnetický jeřáb, telegraf, mechanický automat a loďku na gumičku**. Katapult se v prosinci 2026 vrátil jako téma 20. Balónkové pokusy jsme naopak přidali. Původní seznam 16 nápadů proto není aktuální osnovou.
 
 ### Nápady z jiných kroužků
 
@@ -139,7 +140,7 @@ Protože se skupiny střídají, je užitečné vést u každého tématu stav *
 | 2 | Věž a most ze špaget | Odučeno; jen věže |
 | 3 | [Elektrická dílna I: drátěný hlavolam](projekty/06_drateny_hlavolam.md) | Skupina A 3. 11.: nestihlo se, dokončí 1. 12. Skupina B na dvě lekce: 10. 11. jen pájení obvodu (baterie, vypínač, bzučák), 24. 11. dráha a kompletace. |
 | 4 | [Vibrobot](projekty/05_vibracni_robot.md) | Kartáčkový robot; pájení vodičů k motorku a vypínači. Posouvá se podle toho, kdy skupiny dodělají hlavolam. |
-| 5–7 | Podle hlasování | Návrh: 5 něco bez elektriky (balónky, kytara), 6 [Součástky I: svítící ozdoba](projekty/15_soucastky_led_a_odpor.md) na začátku prosince, 7 podle hlasování. Elektrická linka (16–18, alarm, 555) pokračuje ve 2. pololetí. |
+| 5–7 | Podle hlasování | Po vibrobotovi: [katapult](projekty/20_katapult.md). Původní návrh: 5 něco bez elektriky (balónky, kytara), 6 [Součástky I: svítící ozdoba](projekty/15_soucastky_led_a_odpor.md) na začátku prosince, 7 podle hlasování. Elektrická linka (16–18, alarm, 555) pokračuje ve 2. pololetí. |
 
 ## Termíny do konce 1. pololetí
 

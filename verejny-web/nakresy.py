@@ -1053,3 +1053,167 @@ NAKRESY['tranzistor-nozky'] = svg(41,
     + '<text class="lbl" x="250" y="140">C kolektor</text><text class="lbl" x="250" y="158">B báze</text><text class="lbl" x="250" y="176">E emitor</text>',
     'Tranzistor plochou stranou s nápisem k sobě, nožky dolů: zleva C, B, E. Platí pro BC547 (NPN) i BC557 (PNP).',
     '40 8 300 222')
+
+
+# --- katapult ze špejlí a gumiček (karta 20), pohled z boku: střílí se doprava, 1 cm = 10 px ---
+GUMA = '#E8487A'
+VICKO = '#13A39A'
+ALOBAL = '#B7C0CB'
+KAT_OSA = (210, 170)      # 3 cm nad základnou
+KAT_PRICKA = (140, 100)   # 7 cm za osou, 10 cm nad základnou
+def kat_rot(x, y, uhel):
+    """Bod z místních souřadnic ramene (osa v 0,0, rameno míří do −x) do souřadnic obrázku."""
+    a = math.radians(uhel)
+    return (KAT_OSA[0] + x * math.cos(a) - y * math.sin(a), KAT_OSA[1] + x * math.sin(a) + y * math.cos(a))
+def kat_mistni(x, y, uhel):
+    a = math.radians(-uhel)
+    dx, dy = x - KAT_OSA[0], y - KAT_OSA[1]
+    return (dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a))
+def smycka(p1, p2, w=4.5, barva=GUMA):
+    """Gumička natažená kolem dvou špejlí: protáhlá smyčka mezi body p1 a p2."""
+    (x1, y1), (x2, y2) = p1, p2
+    d = math.hypot(x2 - x1, y2 - y1) or 1
+    nx, ny = -(y2 - y1) / d * w, (x2 - x1) / d * w
+    return (f'<path d="M{x1 + nx:.1f} {y1 + ny:.1f} L{x2 + nx:.1f} {y2 + ny:.1f} A{w} {w} 0 0 0 {x2 - nx:.1f} {y2 - ny:.1f}'
+            f' L{x1 - nx:.1f} {y1 - ny:.1f} A{w} {w} 0 0 0 {x1 + nx:.1f} {y1 + ny:.1f} Z" fill="none" stroke="{barva}" stroke-width="2.2"/>')
+KAT_DELKA = 160   # rameno 16 cm, víčko 15 cm od osy
+PROVAZEK = '#8A6D3B'
+KAT_KOLICEK = (-38, 32)   # kolíček naležato vzadu na základně, čelisti dopředu
+def kat_zaklad(hx=230, hy=96, anchor='end'):
+    return (f'<rect x="-40" y="200" width="300" height="6" {KAR}/>'
+            f'<rect x="120" y="80" width="120" height="120" {KAR} fill-opacity=".55"/>'
+            f'<text class="hint" x="{hx}" y="{hy}" text-anchor="{anchor}">bočnice</text>')
+def kat_konec_spejle(x, y):
+    return f'<circle cx="{x}" cy="{y}" r="3" fill="{SPEJLE}" stroke="#8C6234" stroke-width="1"/>'
+def kat_kolicek():
+    """Kolíček na prádlo naležato, spodní půlka přilepená na základnu, čelisti dopředu."""
+    x1, x2 = KAT_KOLICEK
+    return (glue(x1 + 4, 199.2, x2 - 4, 199.6, pad=1.2, amp=0.6)
+            + f'<rect x="{x1}" y="195" width="{x2 - x1}" height="5" fill="#C9955A" stroke="#8C6234" stroke-width="1.2"/>'
+            + f'<rect x="{x1}" y="190" width="{x2 - x1}" height="5" fill="#C9955A" stroke="#8C6234" stroke-width="1.2"/>'
+            + f'<circle cx="{x1 + 32}" cy="195" r="3.2" fill="{CIN}" stroke="#7D8794" stroke-width="1"/>')
+def kat_provazek_napnuty(uhel):
+    """Provázek od konce ramene do čelistí kolíčku, sevřený asi 1 cm."""
+    kx, ky = kat_rot(-KAT_DELKA + 4, 0, uhel)
+    return f'<path d="M{kx:.1f} {ky:.1f} L{KAT_KOLICEK[1]} 195 L{KAT_KOLICEK[1] - 10} 195" fill="none" stroke="{PROVAZEK}" stroke-width="1.8"/>'
+def kat_provazek_volny(uhel):
+    kx, ky = kat_rot(-KAT_DELKA + 4, 0, uhel)
+    return f'<path d="M{kx:.1f} {ky:.1f} q-6 14 2 28" fill="none" stroke="{PROVAZEK}" stroke-width="1.8" stroke-linecap="round"/>'
+def kat_rameno(uhel, gumicka=True, kulicka=False):
+    telo = (glue(-158, -3.5, -138, -2.5, pad=2, amp=1)          # lepidlo pod víčkem
+            + glue(-12, -2.5, -5, 2.5, pad=2.5, amp=1)           # lepidlo mezi brčkem a ramenem
+            + f'<rect x="-{KAT_DELKA}" y="-2.5" width="{KAT_DELKA - 5}" height="5" rx="2" fill="{SPEJLE}"/>'
+            + paska(-125, -4.5, 9, 9) + paska(-50, -4.5, 9, 9)
+            + f'<path d="M-162 -3.5 V-14 H-134 V-3.5 Z" fill="{VICKO}"/><rect x="-163" y="-16" width="30" height="3" rx="1" fill="#0E7A73"/>'
+            + '<circle cx="0" cy="0" r="7" fill="#E6EEFB" stroke="#2F6FE0" stroke-width="1.5"/>')
+    if kulicka:
+        telo += f'<circle cx="-148" cy="-21" r="7" fill="{ALOBAL}" stroke="#8A939F" stroke-width="1"/>'
+    g = f'<g transform="translate({KAT_OSA[0]} {KAT_OSA[1]}) rotate({uhel})">{telo}'
+    if gumicka:
+        g += smycka((-70, 0), kat_mistni(*KAT_PRICKA, uhel))
+    return g + '</g>' + kat_konec_spejle(*KAT_OSA)
+# v klidu se rameno opírá o příčku: natočené tak, aby se jí horní hranou dotklo
+KAT_KLID = 45 - math.degrees(math.asin(5.5 / math.hypot(70, 70)))
+# natažené: konec ramene je v čelistech kolíčku, 0,6 cm nad základnou
+KAT_NATAZ = -4   # natažené: rameno skoro vodorovně, drží ho provázek v kolíčku
+
+kat_ram = (
+    '<rect x="26" y="40" width="288" height="108" fill="#DDBB86" stroke="#9C7442" stroke-width="1.5"/>'
+    + '<rect x="134" y="40" width="72" height="108" fill="#CFAE79"/>'
+    + '<g stroke="#1B2B4B" stroke-width="1.5" stroke-dasharray="6 4"><line x1="134" y1="36" x2="134" y2="152"/><line x1="206" y1="36" x2="206" y2="152"/></g>'
+    + '<text class="hint" x="80" y="125" text-anchor="middle">bočnice</text>'
+    + '<text class="hint" x="170" y="90" text-anchor="middle">dno</text>'
+    + '<text class="hint" x="170" y="104" text-anchor="middle">na základnu</text>'
+    + '<text class="hint" x="260" y="125" text-anchor="middle">bočnice</text>'
+    + ''.join(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#1B2B4B"/>' for x, y in ((107, 67), (44, 130), (233, 67), (296, 130)))
+    + dim_h(26, 134, 22, '12 cm') + dim_h(134, 206, 22, '8 cm') + dim_h(206, 314, 22, '12 cm')
+    + dim_v(14, 40, 67, '3 cm') + dim_v(-34, 40, 130, '10 cm')
+    + dim_h(107, 134, 166, '3') + dim_h(44, 134, 192, '10 cm')
+    + note(233, 63, 250, 52, 'osa') + note(292, 130, 278, 165, 'příčka', 'end')
+    + '<text class="hint" x="320" y="48">přední</text><text class="hint" x="320" y="60">okraj</text>'
+)
+NAKRESY['katapult-ram'] = svg(43, kat_ram,
+    'Rám z jednoho pruhu kartonu 32 × 12 cm. Čárkovaně ohyby, které vedoucí nařízne do půlky. '
+    'Otvory propíchnout přes obě bočnice najednou, až když je pruh ohnutý do U.',
+    '-82 4 440 196')
+
+kat_klid = (
+    '<line class="ground" x1="-60" y1="206" x2="320" y2="206"/>' + kat_zaklad(126, 192, 'start')
+    + kat_kolicek()
+    + kat_konec_spejle(*KAT_PRICKA) + kat_rameno(KAT_KLID) + kat_provazek_volny(KAT_KLID)
+    + note(143, 96, 172, 30, 'příčka (zarážka)')
+    + note(*kat_rot(-146, -18, KAT_KLID), 118, 44, 'víčko', 'start')
+    + note(*kat_rot(-105, 3, KAT_KLID), 84, 124, '2 špejle', 'end')
+    + '<text class="lbl" x="80" y="142" text-anchor="end">a páska</text>'
+    + note(*kat_rot(-80, -7, KAT_KLID), 236, 66, 'gumička přes')
+    + '<text class="lbl" x="240" y="84">příčku a rameno</text>'
+    + note(214, 177, 270, 192, 'osa v brčku', 'start')
+    + note(-20, 188, -40, 160, 'kolíček', 'middle')
+    + note(*kat_rot(-KAT_DELKA + 2, 14, KAT_KLID), 30, 86, 'provázek', 'end')
+    + dim_h(-40, 260, 228, 'základna 30 cm')
+)
+NAKRESY['katapult'] = svg(44, kat_klid,
+    'Katapult z boku v klidu: rameno se otáčí na ose a gumička ho táhne k příčce, o kterou se opře. Na konci ramene provázek, vzadu kolíček jako spoušť.',
+    '-70 14 420 222')
+
+vicko_klid = kat_rot(-148, -23, KAT_KLID)
+R_OBLOUK = KAT_DELKA + 14
+kat_strela = (
+    '<line class="ground" x1="-60" y1="206" x2="350" y2="206"/>' + kat_zaklad()
+    + old(kat_rameno(KAT_KLID, gumicka=False))
+    + kat_konec_spejle(*KAT_PRICKA)
+    + smycka(kat_rot(-70, 0, KAT_NATAZ), KAT_PRICKA)
+    + kat_rameno(KAT_NATAZ, gumicka=False, kulicka=True)
+    + kat_provazek_napnuty(KAT_NATAZ) + kat_kolicek()
+    # rameno se po zmáčknutí kolíčku otočí nahoru k příčce
+    + f'<path d="M{kat_rot(-R_OBLOUK, -4, KAT_NATAZ)[0]:.0f} {kat_rot(-R_OBLOUK, -4, KAT_NATAZ)[1]:.0f} A{R_OBLOUK} {R_OBLOUK} 0 0 1 '
+      f'{kat_rot(-R_OBLOUK, 0, KAT_KLID - 6)[0]:.0f} {kat_rot(-R_OBLOUK, 0, KAT_KLID - 6)[1]:.0f}" fill="none" stroke="#1B2B4B" stroke-width="2" marker-end="url(#sip{{n}})"/>'
+    # kulička letí dál šikmo nahoru a dopředu
+    + f'<path d="M{vicko_klid[0]:.0f} {vicko_klid[1]:.0f} Q{vicko_klid[0] + 120:.0f} {vicko_klid[1] - 120:.0f} {vicko_klid[0] + 240:.0f} {vicko_klid[1] - 10:.0f}" '
+      'fill="none" stroke="#1B2B4B" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#sip{n})"/>'
+    + sipka_dolu(-26, 150, 184)
+    + '<text class="lbl" x="-6" y="142" text-anchor="end">zmáčknout</text>'
+    + note(40, 190, 70, 226, 'provázek sevřený v kolíčku', 'start')
+    + note(146, 140, 232, 132, 'gumička natažená')
+    + '<text class="lbl" x="250" y="66">kulička letí</text><text class="lbl" x="250" y="80">šikmo nahoru</text>'
+)
+NAKRESY['katapult-strela'] = svg(45, kat_strela,
+    'Natažený katapult: rameno drží provázek sevřený v kolíčku. Po zmáčknutí kolíčku provázek vyklouzne, gumička vymrští rameno k příčce, ta ho zastaví a kulička letí dál.',
+    '-70 0 430 240')
+
+# pohled shora, natažený: stejné vodorovné míry jako z boku (střílí se doprava)
+KAT_SHORA_KONEC = 210 - KAT_DELKA * math.cos(math.radians(KAT_NATAZ))
+KAT_SHORA_VICKO = 210 - 148 * math.cos(math.radians(KAT_NATAZ))
+kat_shora = (
+    f'<rect x="-40" y="60" width="300" height="80" {KAR}/>'
+    + '<rect x="120" y="64" width="120" height="72" fill="#CFAE79"/>'
+    + '<rect x="120" y="60" width="120" height="4" fill="#B08655" stroke="#8C6234" stroke-width="1"/>'
+    + '<rect x="120" y="136" width="120" height="4" fill="#B08655" stroke="#8C6234" stroke-width="1"/>'
+    + glue(-38, 93, 32, 107, pad=1.5, amp=1)
+    + f'<line x1="{KAT_KOLICEK[1] - 10}" y1="100" x2="{KAT_SHORA_KONEC + 4:.1f}" y2="100" stroke="{PROVAZEK}" stroke-width="1.8"/>'
+    + f'<rect x="{KAT_KOLICEK[0]}" y="93" width="{KAT_KOLICEK[1] - KAT_KOLICEK[0]}" height="14" rx="1.5" fill="#C9955A" stroke="#8C6234" stroke-width="1.2"/>'
+    + f'<rect x="{KAT_KOLICEK[0] + 29}" y="90.5" width="6" height="19" rx="1.5" fill="{CIN}" stroke="#7D8794" stroke-width="1"/>'
+    + f'<rect x="{KAT_SHORA_KONEC:.1f}" y="96.5" width="{210 - 5 - KAT_SHORA_KONEC:.1f}" height="7" rx="2" fill="{SPEJLE}"/>'
+    + f'<line x1="{KAT_SHORA_KONEC + 2:.1f}" y1="100" x2="204" y2="100" stroke="#8C6234" stroke-width="0.8"/>'
+    + paska(84, 94, 9, 12) + paska(158, 94, 9, 12)
+    + f'<circle cx="{KAT_SHORA_VICKO:.1f}" cy="100" r="15" fill="#0E7A73"/><circle cx="{KAT_SHORA_VICKO:.1f}" cy="100" r="12" fill="{VICKO}"/>'
+    + f'<circle cx="{KAT_SHORA_VICKO:.1f}" cy="100" r="6.5" fill="{ALOBAL}" stroke="#8A939F" stroke-width="1"/>'
+    + f'<line x1="210" y1="50" x2="210" y2="150" stroke="{SPEJLE}" stroke-width="3.5" stroke-linecap="round"/>'
+    + '<rect x="205" y="70" width="10" height="60" rx="2" fill="#E6EEFB" stroke="#2F6FE0" stroke-width="1.5"/>'
+    + f'<line x1="140" y1="50" x2="140" y2="150" stroke="{SPEJLE}" stroke-width="3.5" stroke-linecap="round"/>'
+    + f'<rect x="134.5" y="92.5" width="12" height="15" rx="5" fill="none" stroke="{GUMA}" stroke-width="2.2"/>'
+    + note(-6, 91, -14, 36, 'kolíček (spoušť)', 'middle')
+    + note(KAT_SHORA_VICKO, 84, 84, 36, 'víčko', 'middle')
+    + note(40, 101.5, 30, 160, 'provázek', 'middle')
+    + note(141, 48, 150, 24, 'příčka nahoře', 'middle')
+    + note(146, 108, 110, 168, 'gumička', 'middle')
+    + note(216, 128, 250, 168, 'brčko 6 cm na ose', 'middle')
+    + '<text class="hint" x="180" y="56" text-anchor="middle">bočnice</text>'
+    + '<text class="hint" x="180" y="152" text-anchor="middle">bočnice</text>'
+    + dim_v(-50, 60, 140, '8 cm')
+    + '<line x1="270" y1="100" x2="300" y2="100" stroke="#1B2B4B" stroke-width="2.5" marker-end="url(#sip{n})"/>'
+    + '<text class="lbl" x="284" y="88" text-anchor="middle">střílí</text>'
+)
+NAKRESY['katapult-shora'] = svg(46, kat_shora,
+    'Pohled shora na natažený katapult: rameno ze 2 špejlí uprostřed mezi bočnicemi, provázek z konce ramene sevřený v kolíčku',
+    '-92 10 400 176')

@@ -60,7 +60,8 @@ Co uživatel na dřívějších nákresech opravoval. Berte to jako příklady t
   - měření ukazuje to, co se opravdu měří: dojezd až ke dni, kde auto zastavilo, výšku věže bez kelímku se zátěží.
 - **Fyzika:**
   - musí to fungovat, jak je nakresleno: kelímek stojí na rovném vrchním patře, šikmá výztuha jde tím směrem, který při daném pohybu pomůže;
-  - spoj dvou špaget se překrývá a drží ho dvě pásky na krajích, které moc nepřečuhují.
+  - spoj dvou špaget se překrývá a drží ho dvě pásky na krajích, které moc nepřečuhují;
+  - u věcí, které se pohybují (spoušť, rameno, západka), si projděte i pohyb, ne jen nakreslenou polohu. Kudy se díl po uvolnění pohne a nestojí mu nic v cestě? Katapult měl konec ramene sevřený přímo v kolíčku, jenže rameno se po zmáčknutí otáčí nahoru do horní čelisti, a ta se zvedne jen o pár milimetrů. Správně: kolíček drží provázek z konce ramene a ten vyklouzne dopředu.
 - **Úplnost:** ve schématu zapojení nesmí chybět žádná součástka (jednou chyběl vypínač). Naopak nekreslete nic, co se v lekci nepoužívá.
 - **Elektronika:**
   - značka plus u bzučáku je u plusové (delší) nožky;

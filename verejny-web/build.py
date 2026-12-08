@@ -4,6 +4,7 @@
 Lekce je jeden Markdown soubor: hlavička mezi --- a pod ní oddíly ## Nadpis {druh #id}.
 Druhy oddílů: galerie, princip, bezpecnost, potreby, postup, opravy, pribeh; bez druhu je obyčejný oddíl.
 Postupů může být víc, každý si vezme potřeby z oddílu těsně před sebou.
+V galerii může být i video `- jmeno.mp4: popisek` (krátká smyčka bez zvuku, připraví ji make video).
 V textu: ### podnadpis, > tip nebo poznámka, ![popisek](fotka.jpg), {{nakres jmeno}}, {{model ...}}, {{stahnout ...}}.
 {{tisk soubor | Nadpis | nakres nakres}} dá tlačítko na PDF /tisk/soubor.pdf: jedna strana A4 s nadpisem a nákresy pod sebou
 (jeden nákres je na stránce dvakrát, A4 se rozstřihne napůl),
@@ -176,7 +177,15 @@ def galerie(text):
     figury = ''
     for r in text.strip().splitlines():
         soubor, _, popisek = r[2:].partition(': ')
-        figury += (f'<figure><a href="/foto/{soubor}">{img(soubor, lazy=False)}</a>'
+        if soubor.endswith('.mp4'):
+            # krátká smyčka bez zvuku místo GIFu; náhled je stejnojmenná .jpg, připraví ji make video
+            if soubor not in POPISKY:
+                raise SystemExit(f'Video {soubor} nemá popisek ve fotky.txt')
+            obsah = (f'<video src="/foto/{soubor}" poster="/foto/{soubor[:-4]}.jpg" autoplay muted loop playsinline'
+                     f' preload="metadata" aria-label="{POPISKY[soubor]}"></video>')
+        else:
+            obsah = f'<a href="/foto/{soubor}">{img(soubor, lazy=False)}</a>'
+        figury += (f'<figure>{obsah}'
                    + (f'<figcaption>{popisek}</figcaption>' if popisek else '') + '</figure>\n')
     return f'<div class="wrap">\n<div class="gallery">\n{figury}</div>\n</div>'
 
@@ -430,7 +439,7 @@ def stranka(**hodnoty):
         if not cesta.is_file():
             return m[0]
         return f'{m[1]}="{m[2]}?v={hashlib.md5(cesta.read_bytes()).hexdigest()[:8]}"'
-    return re.sub(r'(src|href)="(/[^"#?]*)"', otisk, html)
+    return re.sub(r'(src|href|poster)="(/[^"#?]*)"', otisk, html)
 
 
 class TichyServer(http.server.SimpleHTTPRequestHandler):

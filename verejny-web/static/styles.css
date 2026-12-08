@@ -158,7 +158,7 @@ a:hover { color: var(--ink); }
 .gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: 8px; background: var(--paper); }
 .gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
 .gallery a { display: block; height: 100%; cursor: zoom-in; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.gallery img, .gallery video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
 .gallery a:hover img { transform: scale(1.03); }
 .gallery figcaption {
   position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px);

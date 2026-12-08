@@ -17,11 +17,11 @@ tlacitko: Návod na vibrobota
 
 ## Fotky {galerie}
 
-- vibrobot-zavody.jpg: Závody na podlaze
+- vibrobot-jizda.mp4: Roboti v akci
 - vibrobot-zdobeni.jpg
 - vibrobot-stul.jpg: Na zdobení
 - vibrobot-lepeni.jpg
-- vibrobot-motor.jpg
+- vibrobot-srazky.mp4
 
 ## Proč jede {princip}
 

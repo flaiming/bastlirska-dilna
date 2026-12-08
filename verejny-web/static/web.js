@@ -50,3 +50,9 @@
   const pristi = terminy.find(t => t.dataset.datum >= dnes && !t.classList.contains('zruseno'));
   if (pristi) pristi.classList.add(pristi.dataset.datum === dnes ? 'dnes' : 'pristi');
 })();
+
+// Videa v galerii hrají sama jako smyčka. Kdo má v systému omezené animace, dostane je zastavená s ovládáním.
+(function () {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.gallery video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+})();

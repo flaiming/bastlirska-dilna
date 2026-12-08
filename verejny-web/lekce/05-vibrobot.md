@@ -124,7 +124,7 @@ Kdo dojede rovně nejdál? Kdo objede kruh? A jede líp kartáč na boty, nebo r
 
 Excentr je kolečko s nábojem na hřídel. Po obvodu má pět otvorů pro šroubky, které máte zrovna po ruce: M2, M2,5, M3, M4 a vrut 3,5 mm. Kolečko je ve dvou velikostech: menší má průměr 18 mm a otvory 6 mm od osy, větší 22 mm a otvory 8 mm od osy. Větší víc třese, ale motorek pak musí ležet na vyšší podložce, osa aspoň 13 mm nad kartáčem. Čím těžší šroubek a čím víc matic, tím víc robot třese.
 
-Tiskárny tisknou malé otvory o něco menší a hřídele motorků se trochu liší. Nejdřív proto vytiskněte zkušební destičku s otvory od 2,2 do 2,7 mm a vyberte ten, který jde na hřídel natlačit silou, ale nepraskne. Tuto hodnotu nastavte v modelu pro OpenSCAD jako `hridel_d` a excentr vyexportujte. Tiskněte kolečkem dolů bez podpěr a se 100% výplní, ať je díl pevný a těžký.
+Tiskárny tisknou malé otvory o něco menší a hřídele motorků se trochu liší. Nejdřív proto vytiskněte zkušební destičku s otvory od 2,2 do 2,7 mm a vyberte ten, který jde na hřídel natlačit silou, ale nepraskne. Tuto hodnotu nastavte v modelu pro OpenSCAD jako `hridel_d` a excentr vyexportujte. Tiskněte z PETG, kolečkem dolů bez podpěr a se 100% výplní, ať je díl pevný a těžký. Z PLA ne: motorek se při jízdě zahřeje, PLA u hřídele změkne a excentr pak odpadává.
 
 {{stahnout excentr_18mm.stl | Stáhnout menší excentr (STL) | kolečko 18 mm, otvor na hřídel 2,15 mm}}
 {{stahnout excentr_22mm.stl | Stáhnout větší excentr (STL) | kolečko 22 mm, otvor na hřídel 2,15 mm}}

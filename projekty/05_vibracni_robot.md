@@ -34,7 +34,7 @@ Dítě postaví robota z kartáče, motorku s excentrem a baterie. Excentr (záv
    Výsledek zapsat sem a podle něj objednat kryty na baterie.
 2. **Excentry na všechny motorky** (3D tisk, model [`modely/excentr.scad`](../modely/excentr.scad), hotová STL vedle):
    - nejdřív vytisknout **zkušební destičku** (`excentr_zkouska.stl`, otvory 2,2–2,7 mm) a vybrat otvor, který jde na hřídel natlačit silou, ale bez praskání; hodnotu zapsat do `hridel_d` a vyexportovat excentr znovu; na naší tiskárně 2,15 mm (hřídel 1,97 mm; s 2,2 byl excentr na jednom motoru volný, 7. 12. 2026);
-   - tisknout kolečkem dolů bez podpěr, PLA nebo PETG, 100% výplň (díl je malý, ať je těžký a pevný); 20 kusů najednou;
+   - tisknout **z PETG**, kolečkem dolů bez podpěr, 100% výplň (díl je malý, ať je těžký a pevný), 20 kusů najednou. Z PLA ne: motor se hřeje, PLA u hřídele změkne a excentr odpadává (lekce 8. 12. 2026);
    - nalisovat na hřídel (podložit zadní konec hřídele, ne tlačit na motor), pro jistotu kapka vteřinového lepidla na rozhraní hřídele a náboje;
    - do jednoho otvoru v kolečku zašroubovat šroubek, který zrovna je po ruce (samořezně do plastu); **velikost excentru se ladí šroubkem a maticemi** navíc, což můžou zkoušet i děti; dva šroubky naproti sobě se vyruší;
    - dvě velikosti kolečka: `excentr_18mm.stl` (otvory 6 mm od osy, hlava šroubku sahá asi 10 mm od osy, osa aspoň 11 mm nad hřbetem kartáče) a `excentr_22mm.stl` (otvory 8 mm od osy, víc třese, osa aspoň 13 mm nad kartáčem); větší zkusit hlavně u rýžáku;
@@ -111,4 +111,5 @@ Kartáčový robot (bristlebot) ve větším provedení s motorkem typu 130. Mot
 - **Vzorek (16. 10. 2026):** motor z Dratek.cz jede, když je na hřídeli „tak akorát“ velký šroubek; malý excentr nestačí. Doplnit přesnou velikost šroubku.
 - **Vzorek před lekcí:** který kartáč jel lépe, 2× nebo 3× AA, malý nebo velký excentr, nejlepší poloha motorku.
 - **Skupina B, 8. 12. 2026:** o dost jednodušší než předchozí lekce. Asi polovina dětí měla robota hotového **za 15 minut**. Pak si s ním hrály, ladily a vylepšovaly ho, takže se nikdo nenudil. Ladění a zdobení je hlavní náplň lekce, ne doplněk: počítat s ním od začátku a mít dost ozdob a plastelíny. Fotky na webu.
+- **Excentry z PLA odpadávaly:** motor se při jízdě hřeje, PLA u hřídele změkne a nalisovaný excentr povolí. Tisknout z PETG, snese víc tepla.
 - **Skupina A:** kolik zabralo pájení, co se nejčastěji kazilo, výsledky závodů.

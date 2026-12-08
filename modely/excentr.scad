@@ -1,6 +1,7 @@
 // Excentr pro vibrobota (karta 05): kolečko s nábojem, nalisuje se na hřídel 2 mm motoru z Dratek.cz.
 // Po obvodu jsou otvory pro různé šroubky (samořezně do plastu). Šroubek v jednom otvoru = závaží mimo osu.
 // Dva šroubky naproti sobě se vyruší a robot skoro netřese.
+// Tisk z PETG, ne z PLA: motor se hřeje, PLA u hřídele změkne a excentr odpadává (8. 12. 2026).
 // Tisk kolečkem dolů, náboj nahoru, bez podpěr. Dvě velikosti:
 //   openscad -D 'kolo_d=18' -o excentr_18mm.stl excentr.scad
 //   openscad -D 'kolo_d=22' -o excentr_22mm.stl excentr.scad

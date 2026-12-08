@@ -19,3 +19,13 @@ hlavolam-lepeni.jpg   | Dítě drží tavnou pistoli a ohnutý drát nad prkénk
 hlavolam-draha.jpg    | Prkénko se zprohýbanou drátěnou dráhou na silikonové podložce, vedle bzučák a kousky barevného lanka
 hlavolam-pajeni.jpg   | Dítě pájí spoj na prkénku s drátěnou dráhou a držákem baterií, v druhé ruce drží cín
 hlavolam-rozdelane.jpg | Lavice s rozdělanými hlavolamy: prkénka, ohnuté dráty, lanka a odstřižené kousky izolace
+hlavolam2-hotovy.jpg  | Hotový hlavolam: prkénko s držákem baterií, vypínačem a drobnými součástkami, nad ním vysoká oblouková dráha z měděného drátu a očko na lanku
+hlavolam2-trida.jpg   | Třída při kroužku: v popředí vodiče s krokosvorkami, vzadu stůl se součástkami a návodem
+hlavolam2-pajeni.jpg  | Dítě pájí spoje ve třetí ruce s lupou na modré silikonové podložce, vedle stojí ventilátor na odsávání kouře
+hlavolam2-lavice.jpg  | Pájecí lavice: dvě děti pájí, na stole třetí ruce, lupa, stojánky na páječky a štípačky
+hlavolam2-krokosvorky.jpg | Stůl s vodiči s krokosvorkami, držáky baterií, multimetrem a sáčky se součástkami
+vibrobot-zavody.jpg   | Dva hotoví roboti z kartáčů jedou po podlaze třídy, za nimi klečí dítě s dalším robotem
+vibrobot-stul.jpg     | Stůl s materiálem: kartáče, chlupaté drátky, pohyblivá očička, stahovací pásky, fixy a robot s očima
+vibrobot-zdobeni.jpg  | Dětské ruce zdobí robota z kartáče s držákem baterií a červenými tykadly
+vibrobot-lepeni.jpg   | Děti lepí tavnou pistolí motorky a držáky baterií na kartáče, na stole leží hotoví roboti
+vibrobot-motor.jpg    | Dítě drží tavnou pistoli a držák baterií, na kartonové podložce leží motorek s lanky

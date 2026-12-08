@@ -11,8 +11,17 @@ zverejnit: 2026-12-07
 prehled: Z kartáče, motorku a baterií stavíme robota, který se rozjede sám. Motorek se závažím kartáčem třese a šikmé štětiny z třesení udělají jízdu. Pak ladíme, aby jel rovně.
 prehled_kdy: Od 8. prosince 2026.
 prehled_nakres: vibrobot
+prehled_fotky: vibrobot-zavody.jpg vibrobot-zdobeni.jpg vibrobot-lepeni.jpg
 tlacitko: Návod na vibrobota
 ---
+
+## Fotky {galerie}
+
+- vibrobot-zavody.jpg: Závody na podlaze
+- vibrobot-zdobeni.jpg
+- vibrobot-stul.jpg: Na zdobení
+- vibrobot-lepeni.jpg
+- vibrobot-motor.jpg
 
 ## Proč jede {princip}
 

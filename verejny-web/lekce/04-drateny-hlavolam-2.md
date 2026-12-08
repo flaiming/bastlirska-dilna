@@ -11,8 +11,17 @@ zverejnit: 2026-11-23
 prehled: Obvod s bzučákem z minulé lekce dostane dráhu, očko a modul s pamětí, takže po dotyku pípá, dokud ho nevypnete. Kdo je rychlý, přidá k bzučáku LED, která se při dotyku rozsvítí.
 prehled_kdy: Skupina B 24. listopadu, skupina A 1. prosince 2026.
 prehled_nakres: hlavolam-led
+prehled_fotky: hlavolam2-hotovy.jpg hlavolam2-pajeni.jpg hlavolam2-lavice.jpg
 tlacitko: Návod na pokračování
 ---
+
+## Fotky {galerie}
+
+- hlavolam2-hotovy.jpg: Hotový hlavolam
+- hlavolam2-pajeni.jpg
+- hlavolam2-krokosvorky.jpg
+- hlavolam2-lavice.jpg
+- hlavolam2-trida.jpg
 
 ## Proč LED potřebuje odpor {princip}
 

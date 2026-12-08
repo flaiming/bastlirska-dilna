@@ -110,5 +110,5 @@ Kartáčový robot (bristlebot) ve větším provedení s motorkem typu 130. Mot
 - **Prototyp (16. 10. 2026):** kompletní robot funguje. Lepší, když hřídel nepřečnívá (robot se odrazí od překážky). Ozdoby na stranách mění jízdu.
 - **Vzorek (16. 10. 2026):** motor z Dratek.cz jede, když je na hřídeli „tak akorát“ velký šroubek; malý excentr nestačí. Doplnit přesnou velikost šroubku.
 - **Vzorek před lekcí:** který kartáč jel lépe, 2× nebo 3× AA, malý nebo velký excentr, nejlepší poloha motorku.
+- **Skupina B, 8. 12. 2026:** o dost jednodušší než předchozí lekce. Asi polovina dětí měla robota hotového **za 15 minut**. Pak si s ním hrály, ladily a vylepšovaly ho, takže se nikdo nenudil. Ladění a zdobení je hlavní náplň lekce, ne doplněk: počítat s ním od začátku a mít dost ozdob a plastelíny. Fotky na webu.
 - **Skupina A:** kolik zabralo pájení, co se nejčastěji kazilo, výsledky závodů.
-- **Skupina B:** finální úpravy a spotřeba.

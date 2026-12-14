@@ -2,13 +2,13 @@
 // Po obvodu jsou otvory pro různé šroubky (samořezně do plastu). Šroubek v jednom otvoru = závaží mimo osu.
 // Dva šroubky naproti sobě se vyruší a robot skoro netřese.
 // Tisk z PETG, ne z PLA: motor se hřeje, PLA u hřídele změkne a excentr odpadává (8. 12. 2026).
-// Tisk kolečkem dolů, náboj nahoru, bez podpěr. Dvě velikosti:
-//   openscad -D 'kolo_d=18' -o excentr_18mm.stl excentr.scad
-//   openscad -D 'kolo_d=22' -o excentr_22mm.stl excentr.scad
+// Tisk kolečkem dolů, náboj nahoru, bez podpěr. Dvě velikosti, každá s otvorem pro hřídel 2,10–2,30 mm
+// (hřídele motorů se liší, volný excentr se vymění za těsnější):
+//   openscad -D 'kolo_d=18' -D 'hridel_d=2.20' -o excentr_18mm_hridel_2.20.stl excentr.scad
 
 dil = "excentr";        // "excentr" nebo "zkouska" (destička s otvory na vyzkoušení lisování)
 
-hridel_d   = 2.15;      // otvor pro hřídel (změřeno 1,97 mm); 2,2 šlo na destičce natlačit těsně, ale u jiného motoru byl excentr volný (7. 12. 2026)
+hridel_d   = 2.2;       // otvor pro hřídel (změřeno 1,97 mm); PETG: 2,2 sedí podle zkušební destičky (14. 12. 2026); v PLA bylo 2,15
 naboj_d    = 6;         // vnější průměr náboje
 naboj_h    = 6;         // délka náboje včetně kolečka (kolik se nasune na hřídel)
 kolo_d     = 18;        // průměr kolečka: 18 (menší) nebo 22 (větší, víc třese, potřebuje vyšší podložku)
@@ -22,7 +22,7 @@ sroub_d    = [2.1,      // M2 (1,9 bylo moc těsné)
               3.6];     // M4
 srazeni    = 0.4;       // zkosení spodních hran otvorů proti rozplácnuté první vrstvě (elephant's foot)
 
-zkouska_d  = [2.2, 2.3, 2.4, 2.5, 2.6, 2.7];  // malé otvory tiskárna tiskne menší; 1,7–2,1 byly všechny těsné (7. 12. 2026)
+zkouska_d  = [2.0, 2.1, 2.2, 2.3, 2.4, 2.5];  // zkouška pro PETG (14. 12. 2026); v PLA byly 1,7–2,1 všechny těsné (7. 12. 2026)
 
 $fn = 64;
 
@@ -55,7 +55,7 @@ module zkouska() {
         for (i = [0 : len(zkouska_d) - 1]) {
             translate([i * krok, 2, 0]) otvor(zkouska_d[i], naboj_h);
             translate([i * krok, -4, 1.4])
-                linear_extrude(1) text(str(zkouska_d[i]), size = 2.2, halign = "center", valign = "center");
+                linear_extrude(1) text(zkouska_d[i] == floor(zkouska_d[i]) ? str(zkouska_d[i], ".0") : str(zkouska_d[i]), size = 2.2, halign = "center", valign = "center");
         }
     }
 }

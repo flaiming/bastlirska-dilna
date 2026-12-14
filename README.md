@@ -51,8 +51,9 @@ Složí `web/index.html` z `web/template.html`, hlavního přehledu, nákupního
 ## 3D modely
 
 ```sh
-openscad -D 'kolo_d=18' -o modely/excentr_18mm.stl modely/excentr.scad
-openscad -D 'kolo_d=22' -o modely/excentr_22mm.stl modely/excentr.scad
+for k in 18 22; do for h in 2.10 2.15 2.20 2.25 2.30; do
+  openscad -D "kolo_d=$k" -D "hridel_d=$h" -o modely/excentr_${k}mm_hridel_${h}.stl modely/excentr.scad
+done; done
 openscad -D 'dil="zkouska"' -o modely/excentr_zkouska.stl modely/excentr.scad
 ```
 

@@ -4,7 +4,7 @@
 Lekce je jeden Markdown soubor: hlavička mezi --- a pod ní oddíly ## Nadpis {druh #id}.
 Druhy oddílů: galerie, princip, bezpecnost, potreby, postup, opravy, pribeh; bez druhu je obyčejný oddíl.
 Postupů může být víc, každý si vezme potřeby z oddílu těsně před sebou.
-V galerii může být i video `- jmeno.mp4: popisek` (krátká smyčka bez zvuku, připraví ji make video).
+V galerii může být i video `- jmeno.mp4: popisek` (krátké video se zvukem, pouští se kliknutím, připraví ji make video).
 V textu: ### podnadpis, > tip nebo poznámka, ![popisek](fotka.jpg), {{nakres jmeno}}, {{model ...}}, {{stahnout ...}}.
 {{tisk soubor | Nadpis | nakres nakres}} dá tlačítko na PDF /tisk/soubor.pdf: jedna strana A4 s nadpisem a nákresy pod sebou
 (jeden nákres je na stránce dvakrát, A4 se rozstřihne napůl),
@@ -178,14 +178,14 @@ def galerie(text):
     for r in text.strip().splitlines():
         soubor, _, popisek = r[2:].partition(': ')
         if soubor.endswith('.mp4'):
-            # krátká smyčka bez zvuku místo GIFu; náhled je stejnojmenná .jpg, připraví ji make video
+            # krátké video se zvukem, pustí se až kliknutím; náhled je stejnojmenná .jpg, připraví ji make video
             if soubor not in POPISKY:
                 raise SystemExit(f'Video {soubor} nemá popisek ve fotky.txt')
-            obsah = (f'<video src="/foto/{soubor}" poster="/foto/{soubor[:-4]}.jpg" autoplay muted loop playsinline'
-                     f' preload="metadata" aria-label="{POPISKY[soubor]}"></video>')
+            obsah = (f'<video src="/foto/{soubor}" poster="/foto/{soubor[:-4]}.jpg" controls playsinline'
+                     f' preload="none" aria-label="{POPISKY[soubor]}"></video>')
         else:
             obsah = f'<a href="/foto/{soubor}">{img(soubor, lazy=False)}</a>'
-        figury += (f'<figure>{obsah}'
+        figury += (f'<figure{" class=\"video\"" if soubor.endswith(".mp4") else ""}>{obsah}'
                    + (f'<figcaption>{popisek}</figcaption>' if popisek else '') + '</figure>\n')
     return f'<div class="wrap">\n<div class="gallery">\n{figury}</div>\n</div>'
 

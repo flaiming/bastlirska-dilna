@@ -30,3 +30,7 @@ vibrobot-zdobeni.jpg  | Dětské ruce zdobí robota z kartáče s držákem bate
 vibrobot-lepeni.jpg   | Děti lepí tavnou pistolí motorky a držáky baterií na kartáče, na stole leží hotoví roboti
 vibrobot-jizda.mp4    | Video: tři roboti z kartáčů se rozjíždějí po podlaze třídy, každý jiným směrem
 vibrobot-srazky.mp4   | Video: roboti z kartáčů s tykadly do sebe na podlaze narážejí a točí se
+vibrobot-dva-motorky.jpg | Stůl s pokusy: kartáč se dvěma motorky a loďka ze špejlí a kartonu s motorkem a držákem baterií, vzadu robot s tykadly z chlupatých drátků
+vibrobot-tykadla.jpg  | Hotový robot z kartáče se zelenými a žlutými tykadly z chlupatých drátků, motorek s excentrem vpředu a držák baterií vzadu
+vibrobot-dratky.jpg   | Dětské ruce splétají na robotovi z kartáče klec z barevných chlupatých drátků
+vibrobot-lod.mp4      | Video: loďka ze špejlí s motorkem se rozjede mezi roboty z kartáčů a srazí se s jedním z nich

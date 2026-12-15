@@ -1,6 +1,6 @@
 # 05 Vibrační robot z kartáče
 
-**Stav:** návrh; motor vybrán a otestován (16. 10. 2026), zbývá ověřit oba druhy kartáčů  
+**Stav:** odučeno oběma skupinám (B 8. 12., A 15. 12. 2026)  
 **Pro koho:** 3.–5. třída; skupina A 9 dětí, skupina B 8 dětí, obvykle chybí 1–2  
 **Délka:** přibližně 120 minut  
 **Kdy:** 4. lekce každé skupiny, hned po drátěném hlavolamu (druhé pájení)  
@@ -112,4 +112,4 @@ Kartáčový robot (bristlebot) ve větším provedení s motorkem typu 130. Mot
 - **Vzorek před lekcí:** který kartáč jel lépe, 2× nebo 3× AA, malý nebo velký excentr, nejlepší poloha motorku.
 - **Skupina B, 8. 12. 2026:** o dost jednodušší než předchozí lekce. Asi polovina dětí měla robota hotového **za 15 minut**. Pak si s ním hrály, ladily a vylepšovaly ho, takže se nikdo nenudil. Ladění a zdobení je hlavní náplň lekce, ne doplněk: počítat s ním od začátku a mít dost ozdob a plastelíny. Fotky na webu.
 - **Excentry z PLA odpadávaly:** motor se při jízdě hřeje, PLA u hřídele změkne a nalisovaný excentr povolí. Tisknout z PETG, snese víc tepla.
-- **Skupina A:** kolik zabralo pájení, co se nejčastěji kazilo, výsledky závodů.
+- **Skupina A, 15. 12. 2026:** šlo to dobře, nikdo se nenudil a někteří vylepšovali ještě těsně před koncem. Několik dětí dalo na robota dva motorky a hodně experimentovalo, vznikla i loďka ze špejlí. Fotky a video na webu.

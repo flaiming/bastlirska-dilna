@@ -22,6 +22,10 @@ tlacitko: Návod na vibrobota
 - vibrobot-stul.jpg: Na zdobení
 - vibrobot-lepeni.jpg
 - vibrobot-srazky.mp4
+- vibrobot-dva-motorky.jpg: Se dvěma motorky
+- vibrobot-lod.mp4: Loďka ze špejlí
+- vibrobot-tykadla.jpg
+- vibrobot-dratky.jpg
 
 ## Proč jede {princip}
 

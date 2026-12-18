@@ -590,6 +590,16 @@ def zapis_lekce(lekce, pocty=None):
         (VYSTUP / l['adresa'] / 'index.html').write_text(html)
 
 
+def zapis_pro_vyhledavace(lekce):
+    """robots.txt a sitemap.xml: úvodní stránka a zveřejněné lekce (koncepty z náhledu ne)."""
+    adresy = ['/'] + [f'/{l["adresa"]}/' for l in lekce if not l.get('koncept')]
+    urls = ''.join(f'  <url><loc>{WEB}{a}</loc></url>\n' for a in adresy)
+    (VYSTUP / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    (VYSTUP / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {WEB}/sitemap.xml\n')
+
+
 def main():
     s_koncepty = '--koncepty' in sys.argv
     dnes = datetime.date.today()
@@ -613,6 +623,7 @@ def main():
     zapis_lekce(lekce)
     vytvor_tisky()
     zapis_lekce(lekce, vytvor_pdf(lekce))
+    zapis_pro_vyhledavace(lekce)
     print(f'Hotovo: {VYSTUP} ({len(lekce)} lekcí)')
 
 

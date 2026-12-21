@@ -16,6 +16,9 @@ třeba nápověda k zapojení, kterou si vedoucí vytiskne pro každého.
 
 Lekce bez fotek má místo `prehled_fotky` v hlavičce `prehled_nakres: jmeno`, karta pak ukáže nákres.
 
+Titulek v záložce a ve výsledcích vyhledávání je název lekce. Jiný, třeba se slovy, která lidé hledají,
+dá řádek `titulek: text` v hlavičce. Nadpis na stránce, karta a náhled pro sdílení dál ukazují název.
+
 Upozornění nahoře na stránce (třeba „přineste si…“) dá řádek `upozorneni: text` v hlavičce lekce
 nebo domu.md; až nebude potřeba, řádek se smaže.
 
@@ -380,7 +383,7 @@ def stranka_lekce(lekce, predchozi, dalsi, pocet_stran=None):
                 bezpecnost = telo[-1]
     obsah.append('<div class="wrap">\n' + '\n'.join(telo) + '\n</div>')
     return stranka(
-        titulek=f'{lekce["nazev"]} – Bastlířská dílna',
+        titulek=f'{lekce.get("titulek", lekce["nazev"])} – Bastlířská dílna',
         popis=f'{lekce["popis"]} Lekce technického kroužku Bastlířská dílna.',
         og_titulek=lekce['nazev'], og_popis=lekce['popis'], og_typ='article', adresa=f'/{lekce["adresa"]}/',
         og_obrazek=obrazek_sdileni(lekce['adresa']), og_alt=f'{lekce["nazev"]}, lekce kroužku Bastlířská dílna',
@@ -641,10 +644,38 @@ def zapis_lekce(lekce, pocty=None):
         (VYSTUP / l['adresa'] / 'index.html').write_text(html)
 
 
+def zmeneno(*soubory):
+    """Den poslední změny souborů podle gitu, necommitnutá změna je dnešek. Bez gitu None."""
+    def git(soubor, *prikaz):
+        return subprocess.run(['git', *prikaz, '--', soubor.name], cwd=soubor.parent,
+                              capture_output=True, text=True, check=True).stdout.strip()
+    dny = []
+    for soubor in soubory:
+        try:
+            posledni, rozdelane = git(soubor, 'log', '-1', '--format=%cs'), git(soubor, 'status', '--porcelain')
+        except (OSError, subprocess.CalledProcessError):
+            return None
+        dny.append(datetime.date.fromisoformat(posledni) if posledni and not rozdelane else datetime.date.today())
+    return max(dny)
+
+
 def zapis_pro_vyhledavace(lekce):
-    """robots.txt a sitemap.xml: úvodní stránka a zveřejněné lekce (koncepty z náhledu ne)."""
-    adresy = ['/'] + [f'/{l["adresa"]}/' for l in lekce if not l.get('koncept')]
-    urls = ''.join(f'  <url><loc>{WEB}{a}</loc></url>\n' for a in adresy)
+    """robots.txt a sitemap.xml: úvodní stránka a zveřejněné lekce (koncepty z náhledu ne).
+
+    <lastmod> lekce je poslední změna jejího souboru nebo šablony (třeba přidaný canonical),
+    nejdřív ale den zveřejnění. Úvodní stránka se mění se šablonou, s domu.md, s kalendářem
+    a s každou lekcí, protože ukazuje její kartu.
+    """
+    sablona = ZDROJ / 'sablona.html'
+    dny = {}
+    for l in lekce:
+        if not l.get('koncept'):
+            den = zmeneno(l['soubor'], sablona)
+            dny[f'/{l["adresa"]}/'] = max(den, l['zverejnit']) if den and 'zverejnit' in l else den
+    domu = [zmeneno(ZDROJ / 'domu.md', ZDROJ / 'kalendar.txt', sablona), *dny.values()]
+    dny = {'/': max((d for d in domu if d), default=None)} | dny
+    urls = ''.join(f'  <url><loc>{WEB}{a}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n'
+                   for a, d in dny.items())
     (VYSTUP / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
@@ -657,7 +688,7 @@ def main():
     lekce = []
     for soubor in sorted((ZDROJ / 'lekce').glob('*.md')):
         meta, telo = nacti(soubor)
-        l = meta | {'telo': telo, 'cislo': int(soubor.name.split('-')[0])}
+        l = meta | {'telo': telo, 'cislo': int(soubor.name.split('-')[0]), 'soubor': soubor}
         if 'zverejnit' in l:
             l['zverejnit'] = datetime.date.fromisoformat(l['zverejnit'])
             l['koncept'] = l['zverejnit'] > dnes

@@ -2,8 +2,9 @@
 adresa: papirove-vlastovky
 barva: teal
 nazev: Papírové vlaštovky a prak
-popis: Složte šipku, kluzák, tryskáč nebo kroužkový kluzák, vylaďte je a vyzkoušejte gumičkový prak z kartonu.
-perex: Čtyři papírová letadla a každé letí jinak. Nejdřív je házíme rukou a ladíme, pak šipku a kluzák vystřelíme prakem z kartonu a gumičky. Poletí pořád nejlíp to stejné?
+titulek: Vlaštovka z papíru: 3D návod na 4 letadla a prak
+popis: Jak složit vlaštovku z papíru: šipka, kluzák, tryskáč a kroužkový kluzák ve 3D návodu, který si otočíte.
+perex: Čtyři letadla z papíru a každé letí jinak. Nejdřív je složíme, házíme rukou a ladíme, pak šipku a kluzák vystřelíme prakem z kartonu a gumičky. Poletí pořád nejlíp to stejné?
 kdy: od 22. prosince 2026
 jak_dlouho: 2 hodiny
 domu: vlaštovky, kluzák a vlastní prak

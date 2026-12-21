@@ -156,7 +156,7 @@ Spotřební na 20 sad (17 dětí a rezerva). Na 22. 12. stačí polovina.
 
 ## Inspirace a zdroje
 
-Šipka a kluzák se zámečkem jsou tradiční skládačky, kroužkový kluzák je rozšířený školní pokus. Tryskáč je podle videa „Letadlo z papíru“ na [Origami-návody.cz](https://www.origami-navody.cz/letadlo-z-papiru/) (autor Papírové Výrobky). Téměř stejné letadlo složitějším postupem je [Papírová vlaštovka s dalekým doletem](https://www.origami-navody.cz/papirova-vlastovka-s-dalekym-doletem/) (autor Mahir Origami). Tupá špička a výška hřbetu 2,5 cm jsou naše úprava. Rozměry skladů, hřbetu, praku a rampy jsou vlastní návrh, zatím nevyzkoušený.
+Šipka a kluzák se zámečkem jsou tradiční skládačky, kroužkový kluzák je rozšířený školní pokus. Tryskáč je podle videa „Letadlo z papíru“ na [Origami-návody.cz](https://www.origami-navody.cz/letadlo-z-papiru/) (autor Papírové Výrobky). Téměř stejné letadlo složitějším postupem je [Papírová vlaštovka s dalekým doletem](https://www.origami-navody.cz/papirova-vlastovka-s-dalekym-doletem/) (autor Mahir Origami). Tupá špička a výška hřbetu 2,5 cm jsou naše úprava. Rozměry skladů, hřbetu, praku a rampy jsou vlastní návrh. Prak je vyzkoušený a funguje, ostatní zatím ne.
 
 ## Po lekci
 

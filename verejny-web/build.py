@@ -8,6 +8,7 @@ Má-li lekce víc samostatných návodů, rozcestí je oddíl {rozcestnik} s ř�
 ukáže obrázky s odkazy a postup se stejným #id dostane svou barvu, oddělení a při tisku novou stránku.
 V galerii může být i video `- jmeno.mp4: popisek` (krátké video se zvukem, pouští se kliknutím, připraví ji make video).
 V textu: ### podnadpis, > tip nebo poznámka, ![popisek](fotka.jpg), {{nakres jmeno}}, {{model ...}}, {{stahnout ...}}.
+{{skladani jmeno}} vloží interaktivní 3D návod a tiskový list letadla.
 {{tisk soubor | Nadpis | nakres nakres}} dá tlačítko na PDF /tisk/soubor.pdf: jedna strana A4 s nadpisem a nákresy pod sebou
 (jeden nákres je na stránce dvakrát, A4 se rozstřihne napůl),
 třeba nápověda k zapojení, kterou si vedoucí vytiskne pro každého.
@@ -25,6 +26,7 @@ import datetime
 import functools
 import hashlib
 import http.server
+import json
 import re
 import shutil
 import struct
@@ -34,7 +36,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from nakresy import NAKRESY, ikona, vez
+from nakresy import NAKRESY, ikona, letadlo_3d, vez
 
 ZDROJ = Path(__file__).parent
 VYSTUP = ZDROJ.parent / 'site'
@@ -123,13 +125,21 @@ def stahnout(soubor, nazev, popis, hlavni):
             f'<span><strong>{nazev}</strong><small>{popis}</small></span></a>')
 
 
-TISKY = {}  # soubor: (nadpis, [nákresy]), naplní se při vykreslování lekcí
+TISKY = {}  # soubor: HTML jedné stránky, naplní se při vykreslování lekcí
+
+
+def tisk_listu(soubor, nadpis, obsah):
+    TISKY[soubor] = obsah
+    return (f'<a class="dl dl-alt" href="/tisk/{soubor}.pdf" download>{IKONA}'
+            f'<span><strong>{nadpis}</strong><small>PDF na tisk, A4, 1 strana</small></span></a>')
 
 
 def tisk(soubor, nadpis, nakresy):
-    TISKY[soubor] = (nadpis, nakresy.split())
-    return (f'<a class="dl dl-alt" href="/tisk/{soubor}.pdf" download>{IKONA}'
-            f'<span><strong>{nadpis}</strong><small>PDF na tisk, A4, 1 strana</small></span></a>')
+    jmena = nakresy.split()
+    obsah = f'<p class="web">Bastlířská dílna · bastleni.oram.cz</p>\n<h1>{nadpis}</h1>\n' + ''.join(NAKRESY[n] for n in jmena)
+    if len(jmena) == 1:
+        obsah = f'<div class="pul">{obsah}</div>' * 2
+    return tisk_listu(soubor, nadpis, obsah)
 
 
 def prikazy(blok):
@@ -139,6 +149,14 @@ def prikazy(blok):
     argumenty = [[a.strip() for a in arg.split('|')] for _, arg in radky]
     if druh == 'nakres':
         return ''.join(NAKRESY[a[0]] for a in argumenty)
+    if druh == 'skladani':
+        jmeno = argumenty[0][0]
+        nazvy = {'sipka': 'šipku', 'kluzak': 'kluzák', 'tryskac': 'tryskáč', 'krouzky': 'kroužkový kluzák'}
+        data = json.dumps(letadlo_3d(jmeno), separators=(',', ':'))
+        list_ = NAKRESY[jmeno + '-tisk']
+        odkaz = tisk_listu(jmeno, 'Vytisknout ' + nazvy[jmeno], list_)
+        return (f'<div id="{jmeno}-3d" hidden data-letadlo="{jmeno}" data-sklady=\'{data}\'></div>'
+                f'<div class="letadlo-pdf">{odkaz}</div><div class="jen-tisk">{list_}</div>')
     if druh == 'model':
         return '<ul class="prints">' + ''.join(model(*a) for a in argumenty) + '</ul>'
     if druh == 'stahnout':
@@ -254,11 +272,12 @@ def postup(nadpis, id_, potreby, kroky, barva, navod=False):
     for krok in kroky:
         nazev, _, text = krok.partition('\n')
         polozky += f'<li>\n<div>\n<h3>{nazev.strip()}</h3>\n{md(text)}\n</div>\n</li>\n'
+    seznam = f'<ol class="steps">\n{polozky}</ol>' if polozky else ''
     id_ = f' id="{id_}"' if id_ else ''
     if navod:
         return (f'<section class="howto navod"{id_} style="--c: var(--{barva})">\n<h2>{nadpis}</h2>\n'
                 f'<aside class="materials">\n<h3>{potreby[0]}</h3>\n{md(potreby[1], citace="note")}\n</aside>\n'
-                f'<div>\n{md(uvod, p="section-lead")}\n<ol class="steps">\n{polozky}</ol>\n</div>\n</section>')
+                f'<div>\n{md(uvod, p="section-lead")}\n{seznam}\n</div>\n</section>')
     return (f'<div class="howto"{id_}>\n<aside class="materials">\n<h2>{potreby[0]}</h2>\n'
             f'{md(potreby[1], citace="note")}\n</aside>\n'
             f'<div>\n<h2>{nadpis}</h2>\n{md(uvod, p="section-lead")}\n<ol class="steps" style="--c: var(--{barva})">\n{polozky}</ol>\n</div>\n</div>')
@@ -331,6 +350,8 @@ def stranka_lekce(lekce, predchozi, dalsi, pocet_stran=None):
     navigace = (f'<nav class="next" aria-label="Další lekce">\n{sipka(predchozi, "Předchozí lekce", "prev")}\n'
                 f'<a class="home" href="/">Zpět na přehled</a>\n{sipka(dalsi, "Další lekce", "nxt")}\n</nav>\n')
 
+    if '{{skladani ' in lekce['telo']:
+        obsah.append('<link rel="stylesheet" href="/letadla.css"><script src="/letadla.js" defer></script>')
     telo = []
     potreby = None
     barvy = {}   # barvy samostatných návodů podle rozcestníku
@@ -522,17 +543,14 @@ h1 { font-size: 26pt; margin: 1mm 0 4mm; }
 
 
 def vytvor_tisky():
-    """Stránky z {{tisk ...}} vytiskne do tisk/*.pdf, každou na jednu stranu A4."""
+    """Samostatné tiskové listy uloží do tisk/*.pdf, každý na jednu stranu A4."""
     if not TISKY:
         return
     slozka = VYSTUP / 'tisk'
     slozka.mkdir()
     with chrome() as spust:
-        for soubor, (nadpis, nakresy) in TISKY.items():
+        for soubor, obsah in TISKY.items():
             html, pdf = slozka / f'{soubor}.html', slozka / f'{soubor}.pdf'
-            obsah = f'<p class="web">Bastlířská dílna · bastleni.oram.cz</p>\n<h1>{nadpis}</h1>\n' + ''.join(NAKRESY[n] for n in nakresy)
-            if len(nakresy) == 1:
-                obsah = f'<div class="pul">{obsah}</div>' * 2
             html.write_text(TISK.replace('{obsah}', obsah))
             spust(f'/tisk/{soubor}.html', '--no-pdf-header-footer', f'--print-to-pdf={pdf}')
             html.unlink()

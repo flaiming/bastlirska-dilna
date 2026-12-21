@@ -46,25 +46,7 @@ Natažená gumička je zásobárna energie, stejně jako u [autíčka](/auticko-
 
 ## Šipka {postup #sipka}
 
-### Složte špičku
-
-Papír přeložte podélně v půli a zase ho otevřete. Uprostřed je teď vidět čára. K ní přehněte oba horní rohy a potom ještě jednou oba šikmé okraje. Špičku přehněte o 1 cm dolů, ať nepíchá.
-
-{{nakres sipka-1}}
-
-Každý ohyb pořádně uhlaďte nehtem.
-
-### Ohněte křídla
-
-Šipku přeložte v půli k sobě, aby se sklady schovaly dovnitř. Pak ohněte na obou stranách křídlo dolů. Dole zůstane hřbet vysoký 2,5 cm.
-
-{{nakres sipka-2}}
-
-### Hotová šipka
-
-Chyťte ji zespodu za hřbet a křídla rozevřete do stran. Vypadá jako na obrázku? Podívejte se na ni zezadu a srovnejte křídla, ať jsou obě stejně vysoko.
-
-{{nakres sipka-hotova}}
+{{skladani sipka}}
 
 ## Co je potřeba {potreby}
 
@@ -73,62 +55,18 @@ Chyťte ji zespodu za hřbet a křídla rozevřete do stran. Vypadá jako na obr
 
 ## Kluzák se zámečkem {postup #kluzak}
 
-### Složte špičku
-
-Nejdřív papír podélně přeložte a otevřete, ať je vidět střed. Začátek je stejný jako u šipky: rohy ke středu. Pak přehněte celý trojúhelník dolů. Nové rohy ohněte ke středu tak, aby špička trojúhelníku koukala ven.
-
-{{nakres kluzak-1}}
-
-### Zamkněte ji a ohněte křídla
-
-Špičku, která kouká ven, ohněte nahoru přes rohy. To je zámeček, drží kluzák pohromadě. Kluzák teď přeložte v půli opačně než šipku, dozadu, aby zámeček zůstal venku. Ohněte křídla, hřbet je zase 2,5 cm vysoký.
-
-{{nakres kluzak-2}}
-
-### Hotový kluzák
-
-Rozevřete křídla a srovnejte je. Kluzák je kratší a širší než šipka, shora je hladký a dole na hřbetu je vidět zámeček.
-
-{{nakres kluzak-hotovy}}
+{{skladani kluzak}}
 
 ## Co je potřeba {potreby}
 
 - 1 papír A4, nejlíp barevný
 - Pravítko
 
-> Tryskáč je nejtěžší. Nejdřív si složte šipku, začíná se stejně. Podobné letadlo ukazuje [video na Origami-návody.cz](https://www.origami-navody.cz/letadlo-z-papiru/), ale špičku přehněte podle obrázku C, ať nepíchá.
+> Tryskáč je nejtěžší. Nejdřív si složte šipku, začíná se stejně. Podobné letadlo ukazuje [video na Origami-návody.cz](https://www.origami-navody.cz/letadlo-z-papiru/), ale špičku přehněte o 1 cm, ať nepíchá. Tryskáč házejte jen rukou.
 
 ## Tryskáč {postup #tryskac}
 
-### Začněte jako u šipky
-
-Papír přeložte podélně v půli a zase ho otevřete. Rohy ohněte ke středu, potom ke středu ohněte šikmé okraje. Špičku přehněte o 1 cm dolů, ať nepíchá.
-
-{{nakres tryskac-1}}
-
-### Špičku dozadu a zase dopředu
-
-Před každým z těchto tří ohybů papír otočte na druhou stranu. Nejdřív přiložte špičku přesně k zadnímu okraji, potom ohněte nové rohy ke středu a nakonec špičku zpátky dopředu. Ohyb vede tam, kde špička vylézá zpod rohů.
-
-{{nakres tryskac-2}}
-
-### Ohněte křídla
-
-Otočte papír ještě jednou, aby byly sklady nahoře, a přeložte ho v půli k sobě. Křídla ohněte dolů na obě strany. Hřbet je vysoký 2,5 cm.
-
-{{nakres tryskac-3}}
-
-### Ohněte konce křídel
-
-Křídla rozevřete a na konci každého ohněte nahoru proužek široký 1,5 cm. Pomáhá to letadlu držet směr.
-
-{{nakres tryskac-konce}}
-
-### Hotový tryskáč
-
-Chyťte ho zespodu za hřbet a podívejte se na něj zezadu. Křídla i jejich ohnuté konce mají být na obou stranách stejně vysoko. Tryskáč zatím házejte jen rukou.
-
-{{nakres tryskac-hotovy}}
+{{skladani tryskac}}
 
 ## Co je potřeba {potreby}
 
@@ -139,17 +77,7 @@ Chyťte ho zespodu za hřbet a podívejte se na něj zezadu. Křídla i jejich o
 
 ## Kroužkový kluzák {postup #krouzky}
 
-### Slepte dva kroužky
-
-Ustřihněte dva proužky papíru široké 2,5 cm, jeden dlouhý 13 cm a druhý 25 cm. Z každého slepte kroužek.
-
-{{nakres krouzky-slepeni}}
-
-### Hotový kroužkový kluzák
-
-Kroužky připevněte izolepou na konce brčka tak, aby stály oba nad ním a za sebou. Házejte ho malým kroužkem dopředu.
-
-{{nakres krouzky}}
+{{skladani krouzky}}
 
 ## Co je potřeba {potreby}
 

@@ -1247,11 +1247,11 @@ def prehyb_oba(vrstvy, a, b, hybe):
     """Stejný přehyb vpravo i vlevo, souměrně podle středu."""
     z = lambda p: (-p[0], p[1])
     return prehyb(prehyb(vrstvy, a, b, hybe), z(a), z(b), z(hybe))
-def skladacka(vrstvy, x, y, m):
+def skladacka(vrstvy, x, y, m, barva_rubu=PAPIR_RUB):
     """Nakreslí složený papír: střed na x, horní okraj papíru na y, měřítko m px/mm."""
     return ''.join(
         '<polygon points="' + ' '.join(f'{x + px * m:.1f},{y + py * m:.1f}' for px, py in body)
-        + f'" fill="{PAPIR_RUB if rub else PAPIR}" stroke="#1B2B4B" stroke-width="1.3" stroke-linejoin="round"/>'
+        + f'" fill="{barva_rubu if rub else PAPIR}" stroke="#1B2B4B" stroke-width="1.3" stroke-linejoin="round"/>'
         for body, rub in vrstvy)
 def ohyb(x, y, m, *usecky):
     """Čárkované čáry, podle kterých se bude v tomto kroku ohýbat."""
@@ -1277,23 +1277,34 @@ SIPKA_STAV = [LIST]
 SIPKA_STAV.append(prehyb_oba(SIPKA_STAV[0], *ROHY))
 SIPKA_STAV.append(prehyb_oba(SIPKA_STAV[1], *SIPKA2))
 SIPKA_STAV.append(prehyb(SIPKA_STAV[2], (-50, 10), (50, 10), (0, 0)))
+
+
 ZAMEK_H = 80                     # kluzák: horní rohy se sejdou 8 cm pod horním okrajem
 ZAMEK_X = 52.5 - ZAMEK_H ** 2 / 210   # tupá špička, půlka šířky
 ZAMEK = ((ZAMEK_X, 105), (105, 105 + ZAMEK_H / 2 + 52.5 * 105 / ZAMEK_H), (105, 105))
 KLUZAK_STAV = [LIST, SIPKA_STAV[1]]
 KLUZAK_STAV.append(prehyb(KLUZAK_STAV[1], (-105, 105), (105, 105), (0, 0)))
 KLUZAK_STAV.append(prehyb_oba(KLUZAK_STAV[2], *ZAMEK))
+# Spodní okraj přehnutého rohu od středu klesá. Ohyb smí začít až
+# v průsečíku tohoto okraje s bokem špičky (y = 210 - x).
+ZAMEK_STRED = 105 + ZAMEK_H
+ZAMEK_SKLON = (ZAMEK[1][1] - ZAMEK_STRED) / 105
+ZAMEK_PULKA = (210 - ZAMEK_STRED) / (1 + ZAMEK_SKLON)
+ZAMEK_Y = 210 - ZAMEK_PULKA
+ZAMEK_OSA = ((ZAMEK_PULKA, ZAMEK_Y), (-ZAMEK_PULKA, ZAMEK_Y))
+
 def _zamecek(vrstvy):
-    """Špička trojúhelníku, která kouká zpod rohů, se ohne nahoru přes ně."""
-    y = 105 + ZAMEK_H
-    trojuhelnik = [(-25, y), (25, y), (0, y - 25)]
-    zbytek = []
+    """Rozdělí jen vrstvy sahající až do hrotu, v původním pořadí."""
+    pevne, volne = [], []
     for body, rub in vrstvy:
-        if max(p[1] for p in body) < 211 and any(abs(p[0]) < 1e-6 and abs(p[1] - 210) < 1e-6 for p in body):
-            body = _pulka(body, (-200, y), (200, y), False) or body
-        zbytek.append((body, rub))
-    return zbytek + [(trojuhelnik, True)]
-KLUZAK_STAV.append(_zamecek(KLUZAK_STAV[3]))
+        if any(abs(x) < 1e-6 and abs(y - 210) < 1e-6 for x, y in body):
+            volne.append((_pulka(body, *ZAMEK_OSA, False), rub))
+            body = _pulka(body, *ZAMEK_OSA, True)
+        pevne.append((body, rub))
+    return pevne, volne
+
+ZAMEK_PEVNE, ZAMEK_VOLNE = _zamecek(KLUZAK_STAV[3])
+KLUZAK_STAV.append(ZAMEK_PEVNE + prehyb(ZAMEK_VOLNE, *ZAMEK_OSA, (0, 210)))
 def otoc(vrstvy):
     """Složený papír otočený na druhou stranu (jako list v knize), špička zůstává nahoře."""
     return [([(-px, py) for px, py in body], not rub) for body, rub in reversed(vrstvy)]
@@ -1314,8 +1325,8 @@ def _tryskac():
         uvnitr += bool(c and _pulka(c, roh[0], (-105, TR_F + 105), False))
     z3 = otoc(s3)
     z4 = z3[:-uvnitr] + prehyb(z3[-uvnitr:], (-60, TR_V), (60, TR_V), (0, 297))
-    return z1, z2, s2, s3, z3, z4, otoc(z4)
-TR_Z1, TR_Z2, TR_S2, TR_S3, TR_Z3, TR_Z4, TR_S4 = _tryskac()
+    return z1, z2, s2, s3, z3, z4, otoc(z4), uvnitr
+TR_Z1, TR_Z2, TR_S2, TR_S3, TR_Z3, TR_Z4, TR_S4, TR_UVNITR = _tryskac()
 def obrys(vrstvy):
     """Pravá půlka obrysu složeného papíru (největší šířka v každé výšce), od špičky dozadu."""
     ys = sorted({round(p[1], 3) for body, _ in vrstvy for p in body})
@@ -1350,7 +1361,7 @@ def zeshora(obrys_, x, y, m):
             + poly(1) + poly(-1))
 
 PAPIR_HRBET = '#9FBEF0'   # hřbet o odstín tmavší než křídla, ať je v prostorovém pohledu poznat
-def prostorove(vrstvy, x, y, m, dovnitr, natoceni=-30, vyska=38, zdvih=12, otoc=14, konce=0, rub=None):
+def prostorove(vrstvy, x, y, m, dovnitr, natoceni=-30, vyska=38, zdvih=12, otoc=14, konce=0, rub=None, barva_rubu=PAPIR_RUB):
     """Hotové letadlo šikmo zezadu shora: špička vpravo (na x, y je horní hrana hřbetu u špičky). m px/mm.
     dovnitr = přeložené k sobě: sklady jsou vidět shora na křídlech. Jinak jsou zespodu a na hřbetu.
     Záporná vyska je pohled zespodu, otoc otočí celý obrázek kolem špičky (stupně).
@@ -1377,7 +1388,7 @@ def prostorove(vrstvy, x, y, m, dovnitr, natoceni=-30, vyska=38, zdvih=12, otoc=
             c = c and _pulka(c, (HRBET, 0), (HRBET, 300), not kridlo)
             if konec: c = c and _pulka(c, (105 - konce, 0), (105 - konce, 300), konec < 0)
             if c:
-                barva = PAPIR if not rub else PAPIR_RUB if kridlo else PAPIR_HRBET
+                barva = PAPIR if not rub else barva_rubu if kridlo else PAPIR_HRBET
                 t += ('<polygon points="' + ' '.join('{:.1f},{:.1f}'.format(*bod(px, py, strana)) for px, py in c)
                       + f'" fill="{barva}" stroke="#1B2B4B" stroke-width="1.3" stroke-linejoin="round"/>')
         return t
@@ -1389,28 +1400,6 @@ def prostorove(vrstvy, x, y, m, dovnitr, natoceni=-30, vyska=38, zdvih=12, otoc=
 M = 0.42
 def stred(x, y, y1, y2):   # záhyb uprostřed papíru, už přehnutý z minula
     return f'<line x1="{x}" y1="{y + y1 * M:.1f}" x2="{x}" y2="{y + y2 * M:.1f}" stroke="#8A939F" stroke-width="1" stroke-dasharray="2 3"/>'
-NAKRESY['sipka-1'] = svg(47,
-    skladacka(SIPKA_STAV[0], 55, 44, M) + stred(55, 44, 0, 297)
-    + ohyb(55, 44, M, ((0, 0), (105, 105)), ((0, 0), (-105, 105)))
-    + ohni(14, 50, 46, 84, -6) + ohni(96, 50, 64, 84, 6)
-    + skladacka(SIPKA_STAV[1], 170, 44, M) + ohyb(170, 44, M, ((0, 0), (105, 105 / T225)), ((0, 0), (-105, 105 / T225)))
-    + ohni(130, 98, 162, 118, -6) + ohni(210, 98, 178, 118, 6)
-    + skladacka(SIPKA_STAV[2], 285, 44, M) + ohyb(285, 44, M, ((-16, 10), (16, 10)))
-    + ohni(292, 38, 292, 60, 10)
-    + krok(14, 14, 'A', 'rohy', 'ke středu') + krok(129, 14, 'B', 'okraje', 'ke středu') + krok(244, 14, 'C', 'špičku', '1 cm dolů'),
-    'Šipka z papíru A4. Nejdřív papír podélně přeložte a zase otevřete, ať je vidět střed. Červená čárka je místo ohybu, modrý je rub papíru.',
-    '0 0 340 176')
-NAKRESY['sipka-2'] = svg(48,
-    skladacka(SIPKA_STAV[3], 56, 34, M) + ohyb(56, 34, M, ((0, 10), (0, 297)))
-    + ohni(24, 112, 86, 112, 16)
-    + krok(14, 14, 'D', 'v půli k sobě')
-    + bok(SIPKA_STAV[3], 330, 106, 0.62, hladky=True) + ohyb(330, 106, 0.62, ((-287, -HRBET), (-50, -HRBET)))
-    + ohni(172, 44, 172, 124, 22)
-    + dim_v(140, 106 - HRBET * 0.62, 106, '2,5 cm')
-    + '<text class="hint" x="215" y="121">hřbet</text><text class="hint" x="332" y="121" text-anchor="end">špička</text>'
-    + krok(152, 14, 'E', 'křídla dolů na obě strany'),
-    'Přeložte šipku v půli k sobě, sklady se schovají dovnitř. Pak ohněte každé křídlo dolů 2,5 cm nad hřbetem.',
-    '0 0 340 172')
 NAKRESY['kluzak-1'] = svg(49,
     skladacka(KLUZAK_STAV[0], 55, 44, M) + stred(55, 44, 0, 297)
     + ohyb(55, 44, M, ((0, 0), (105, 105)), ((0, 0), (-105, 105)))
@@ -1423,8 +1412,8 @@ NAKRESY['kluzak-1'] = svg(49,
     'Kluzák začíná stejně jako šipka. Na obrázku C se rohy sejdou kousek nad špičkou trojúhelníku, aby špička zůstala venku.',
     '0 0 340 176')
 NAKRESY['kluzak-2'] = svg(50,
-    skladacka(KLUZAK_STAV[3], 55, 0, M) + ohyb(55, 0, M, ((-25, 185), (25, 185)))
-    + ohni(62, 90, 62, 66, 10)
+    skladacka(KLUZAK_STAV[3], 55, 0, M) + ohyb(55, 0, M, ZAMEK_OSA)
+    + ohni(55, 210 * M, 55, (2 * ZAMEK_Y - 210) * M, 14)
     + krok(14, 14, 'D', 'špičku nahoru')
     + skladacka(KLUZAK_STAV[4], 170, 0, M) + ohyb(170, 0, M, ((0, 105), (0, 297)))
     + krok(129, 14, 'E', 'v půli dozadu')
@@ -1675,8 +1664,6 @@ def hotove(n, vrstvy, dovnitr, x, m, popis, zezadu=letadlo_zezadu, **tvar):
         + '<text class="hint" x="290" y="104" text-anchor="middle">zespodu</text>'
         + prostorove(vrstvy, 336 if dovnitr else 330, 128, m * (.41 if dovnitr else .44), dovnitr, 24, -32, 12, 0, **tvar),
         popis, '0 18 344 154')
-NAKRESY['sipka-hotova'] = hotove(59, SIPKA_STAV[3], True, 222, 0.78,
-    'Hotová šipka: úzká, sklady jsou vidět shora na křídlech a hřbet je zvenku hladký. Obě křídla jsou stejně vysoko.')
 NAKRESY['kluzak-hotovy'] = hotove(60, KLUZAK_STAV[4], False, 208, 1.0,
     'Hotový kluzák: široká křídla jsou shora hladká, špička je tupá a zámeček je vidět zespodu na hřbetu. Obě křídla jsou stejně vysoko.')
 NAKRESY['krouzky-slepeni'] = svg(61,
@@ -1782,3 +1769,280 @@ NAKRESY['vlastovky'] = svg(58,
               ((80, 112, 'šipka'), (258, 112, 'kluzák'), (80, 226, 'tryskáč'), (262, 226, 'kroužkový kluzák'))),
     'Čtyři letadla, která jdou složit: šipka, kluzák se zámečkem, tryskáč a kroužkový kluzák',
     '0 8 340 226')
+
+
+def letadlo_3d(druh):
+    """Pravá polovina papíru, vrstvy odspodu. Levou prohlížeč zrcadlí.
+    Osa ohybu je orientovaná tak, aby pohyblivá část ležela vpravo.
+    """
+    if druh == 'krouzky':
+        return {}
+
+    def cast(vrstvy, a, b, vlevo):
+        return [([(round(x, 5), round(y, 5)) for x, y in c], rub)
+                for body, rub in vrstvy if (c := _pulka(body, a, b, vlevo))]
+
+    def pul(vrstvy):
+        return cast(vrstvy, (0, 0), (0, 297), False)
+
+    def rozdel(vrstvy, a, b):
+        return dict(osa=[a, b], pevna=cast(vrstvy, a, b, True), volna=cast(vrstvy, a, b, False))
+
+    def svisle(vrstvy, x):
+        casti = rozdel(vrstvy, (x, 0), (x, 297))
+        casti['osa'][0] = (x, min(y for body, _ in casti['volna'] for u, y in body if abs(u-x)<.001))
+        return casti
+
+    list_, rohy, okraje, trup = map(pul, SIPKA_STAV)
+    data = dict(list=list_, rohy=rozdel(list_, *ROHY[:2]))
+    if druh == 'kluzak':
+        zamek = dict(osa=[ZAMEK_OSA[0], (0, ZAMEK_Y)], pevna=pul(ZAMEK_PEVNE),
+                     volna=pul(ZAMEK_VOLNE))
+        data.update(trojuhelnik=rozdel(rohy, (0, 105), (105, 105)),
+                    noveRohy=rozdel(pul(KLUZAK_STAV[2]), *ZAMEK[:2]), zamek=zamek)
+        trup = pul(otoc(KLUZAK_STAV[4]))
+    else:
+        data.update(okraje=rozdel(rohy, (0, 0), (105, 105 / T225)),
+                    spicka=rozdel(okraje, (0, 10), (10 * T225, 10)))
+    if druh == 'tryskac':
+        zpet = rozdel(pul(TR_Z3[-TR_UVNITR:]), (TR_V-TR_F, TR_V), (0, TR_V))
+        zpet['pevna'] = pul(TR_Z3[:-TR_UVNITR]) + zpet['pevna']
+        data.update(dozadu=rozdel(pul(TR_Z1), (0, TR_F), (TR_F*T225, TR_F)),
+                    rohyTryskace=rozdel(pul(TR_S2), (0, TR_F), (105, TR_F+105)), zpet=zpet)
+        trup = pul(TR_S4)
+    data.update(trup=trup, kridla=svisle(trup, HRBET), nos=min(y for body, _ in trup for _, y in body))
+    if druh == 'tryskac':
+        data['konce'] = svisle(data['kridla']['volna'], TK)
+    return data
+
+
+def tisk_letadel():
+    """Pro každou animaci jeden list A4 se stejným pořadím kroků."""
+    inkoust, modra, svetla = '#1B2B4B', '#8FB9F3', '#E4EEFC'
+
+    def text(x, y, s, velikost=14, vaha=450, kotva='start', barva=inkoust):
+        return (f'<text x="{x}" y="{y}" text-anchor="{kotva}" fill="{barva}" '
+                f'font-size="{velikost}" font-weight="{vaha}">{s}</text>')
+
+    def titulek(x, y, cislo, nazev, *radky):
+        return (f'<ellipse cx="{x+14}" cy="{y}" rx="14" ry="12.5" fill="#E8487A" '
+                f'transform="rotate(-9 {x+14} {y})"/>'
+                + text(x+14, y+5, cislo, 16, 800, 'middle', 'white')
+                + text(x+36, y+6, nazev, 17, 800)
+                + ''.join(text(x, y+34+i*18, r) for i, r in enumerate(radky)))
+
+    def krok_listu(x, y, cislo, nazev, *radky):
+        return titulek(x, y, cislo, nazev, *radky) + kroky[cislo-1][1]
+
+    def predel(cesta):
+        return f'<path d="{cesta}" fill="none" stroke="#C9D5E4" stroke-width="1.3"/>'
+
+    def dalsi(x, y):
+        return (f'<path d="M{x-13} {y}h26m-8-8 8 8-8 8" stroke="#2F6FE0" fill="none" '
+                'stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>')
+
+    def vyska(x, y, h, popis):
+        return (f'<path d="M{x} {y}v{h}m-5 0h10m-10 {-h}h10" stroke="{inkoust}" stroke-width="1.4"/>'
+                + text(x, y-9, popis, 15, 750, 'middle'))
+
+    def detail(x, y, po):
+        # Výřez horních 32 mm papíru ve stejném měřítku před ohybem a po něm.
+        vrstvy = [(_pulka(body, (-100, 32), (100, 32), False), rub)
+                  for body, rub in SIPKA_STAV[3 if po else 2]]
+        return (skladacka([(c, rub) for c, rub in vrstvy if c], x, y, 4, modra)
+                + f'<path d="M{x-54} {y+128}h108" stroke="white" stroke-width="2.5"/>'
+                + f'<path d="M{x-53} {y+128}h106" stroke="#748DB1" stroke-dasharray="3 4"/>')
+
+    def sevreni(x, y):
+        # V průběhu přehybu je ještě vidět dovnitř. Bližší polovinu odlišíme odstínem.
+        uhel, otoceni, sklon = map(math.radians, (45, 35, 22))
+        def bod(px, py, strana):
+            u = strana * px * math.cos(uhel)
+            v = py - 10
+            a = u * math.cos(otoceni) - v * math.sin(otoceni)
+            b = u * math.sin(otoceni) + v * math.cos(otoceni)
+            return x + a*.67, y + (b*math.cos(sklon) - px*math.sin(uhel)*math.sin(sklon))*.67
+        casti = ''
+        vrstvy = letadlo_3d('sipka')['trup']
+        for strana in (-1, 1):
+            lic, opacna = (PAPIR, PAPIR_RUB) if strana < 0 else (svetla, modra)
+            for body, rub in vrstvy:
+                body_2d = ' '.join('%.1f,%.1f' % bod(px, py, strana) for px, py in body)
+                barva = opacna if rub else lic
+                casti += (f'<polygon points="{body_2d}" fill="{barva}" stroke="{inkoust}" '
+                          'stroke-width="1.4" stroke-linejoin="round"/>')
+        return casti
+
+    # List A4 je ve všech prvních třech obrázcích stejně velký.
+    m = .55
+    rohy = prehyb(LIST, (0, 0), (-105, 105), (-105, 0))
+    okraje = prehyb(SIPKA_STAV[1], (0, 0), (-297*T225, 297), (-105, 110))
+    kroky = [
+        ('41 208 140 180',
+            skladacka(LIST, 111, 216, m)
+            + ohyb(111, 216, m, ((0, 0), (0, 297)))
+            + ohni(161, 290, 61, 290, -51)
+            + '<g stroke-dasharray="5 4">' + ohni(61, 309, 161, 309, -51) + '</g>'),
+        ('290 208 140 180',
+            skladacka(rohy, 360, 216, m)
+            + '<path d="M360 274v105" stroke="#7388A5" stroke-width="1.3" stroke-dasharray="3 4"/>'
+            + ohyb(360, 216, m, ROHY[:2]) + ohni(411, 222, 365, 269, 20)),
+        ('538 208 140 180',
+            skladacka(okraje, 608, 216, m)
+            + '<path d="M608 298v81" stroke="#7388A5" stroke-width="1.3" stroke-dasharray="3 4"/>'
+            + ohyb(608, 216, m, ((0, 0), (105, 105/T225))) + ohni(660, 281, 615, 296, 23)),
+        ('1 490 334 186',
+            detail(72, 518, False) + detail(264, 518, True)
+            + ohyb(72, 558, 1, ((-18, 0), (18, 0))) + ohni(65, 519, 65, 596, -68)
+            + vyska(113, 518, 40, '1 cm') + predel('M76 518H108 M91 558H108')
+            + dalsi(171, 585)
+            + text(72, 664, 'Před ohybem', 14, 600, 'middle') + text(264, 664, 'Po ohybu', 14, 600, 'middle')),
+        ('377 494 340 186',
+            skladacka(SIPKA_STAV[3], 443, 502, .55)
+            + ohyb(443, 502, .55, ((0, 10), (0, 297)))
+            + ohni(399, 648, 435, 640, 24) + ohni(487, 648, 451, 640, -24)
+            + dalsi(534, 564) + sevreni(710, 515)),
+        ('1 796 340 205',
+            bok(SIPKA_STAV[3], 332, 902, .90, hladky=True)
+            + ohyb(332, 902, .90, ((-287, -HRBET), (10-HRBET/T225, -HRBET)))
+            + vyska(40, 879.5, 22.5, '2,5 cm') + predel('M45 879.5H70 M45 902H70')
+            + ohni(113, 821, 113, 920, 58)
+            + text(193, 925, 'hřbet', 14, 650, 'middle')
+            + text(7, 973, 'Zezadu', 14, 650)
+            + '<path d="M118 942l5 52 5-52 M230 994l25-48 2 17 2-17 25 48" '
+              f'fill="none" stroke="{inkoust}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>'
+            + ohni(110, 946, 95, 979, -32) + ohni(136, 946, 151, 979, 32)
+            + dalsi(192, 967)),
+        ('378 796 340 205',
+            prostorove(SIPKA_STAV[3], 697, 819, 1.02, True, -31, 42, 11, 5, barva_rubu=modra)
+            + text(387, 973, 'Zezadu', 14, 650)
+            + '<path d="M489 954h204" stroke="#7186A2" stroke-width="1.3" stroke-dasharray="4 4"/>'
+            + '<g transform="translate(591 974) scale(1.38 .83)">' + letadlo_zezadu(0, 0) + '</g>'),
+    ]
+
+    obsah = (
+        '<path d="M0 3H720" stroke="#E8487A" stroke-width="6"/>'
+        + text(0, 52, 'Šipka', 38, 800)
+        + text(126, 48, '1 list papíru A4 a pravítko', 16, 600)
+        + prostorove(SIPKA_STAV[3], 707, 35, .50, True, -30, 42, 11, 6)
+        + ohyb(0, 85, 1, ((0, 0), (36, 0))) + text(45, 90, 'místo ohybu', 14, 600)
+        + ohni(163, 90, 197, 90, 20) + text(209, 90, 'směr přehnutí', 14, 600)
+        + f'<rect x="337" y="77" width="21" height="15" rx="2" fill="{PAPIR_RUB}" stroke="{inkoust}"/>'
+        + text(368, 90, 'rub papíru', 14, 600)
+        + predel('M0 110H720 M236 127V380 M484 127V380 M0 399H720 M360 421V675 M0 695H720 M360 717V991')
+        + krok_listu(0, 141, 1, 'Vyznačte střed', 'Přeložte papír podélně napůl.', 'Ohyb uhlaďte a list otevřete.')
+        + krok_listu(250, 141, 2, 'Složte rohy', 'Oba horní rohy přehněte tak,', 'aby se okraje sešly uprostřed.')
+        + krok_listu(499, 141, 3, 'Přehněte okraje', 'Přiložte i oba šikmé okraje', 'ke středu. Ohyby uhlaďte.')
+        + krok_listu(0, 432, 4, 'Otupte špičku', 'Od špičky odměřte 1 cm. Všechny vrstvy', 'přehněte najednou dolů, ať špička nepíchá.')
+        + krok_listu(380, 432, 5, 'Schovejte sklady dovnitř', 'Zvedněte obě poloviny k sobě podél středu.', 'Položte šipku na bok, špičkou doprava.')
+        + krok_listu(0, 728, 6, 'Ohněte křídla', 'Odměřte 2,5 cm od spodní hrany. Ohněte', 'křídlo dolů. Totéž udělejte na druhé straně.')
+        + krok_listu(380, 728, 7, 'Rozevřete křídla', 'Držte šipku za hřbet. Křídla rozevřete do', 'mírného V. Oba konce mají být stejně vysoko.')
+        + predel('M0 1007H720')
+    )
+    paticka = 'Bastlířská dílna · bastleni.oram.cz/papirove-vlastovky/'
+    listy = {'sipka-tisk': svg(75, obsah, paticka, '0 0 720 1012')}
+
+    def list_a4(cislo, jmeno, nazev, barva, nahled, radky, potreby='1 list papíru A4 a pravítko'):
+        list_ = (f'<path d="M0 3H720" stroke="{barva}" stroke-width="6"/>'
+                 + text(0, 51, nazev, 35, 800) + text(0, 86, potreby, 16, 600) + nahled)
+        h = 896 / len(radky)
+        n = 0
+        for r, rada in enumerate(radky):
+            y = 110 + r*h
+            w = 720/len(rada)
+            list_ += predel(f'M0 {y}h720')
+            for i, (nadpis, veta, pokyn, obrazek) in enumerate(rada):
+                n += 1
+                x = w*i
+                if i:
+                    list_ += predel(f'M{x} {y+14}v{h-28}')
+                list_ += titulek(x+10, y+28, n, nadpis, veta, pokyn)
+                vyrez, kresba = obrazek
+                list_ += (f'<svg x="{x+10}" y="{y+90}" width="{w-20}" height="{h-102}" '
+                          f'viewBox="{vyrez}">{kresba}</svg>')
+        list_ += predel('M0 1007H720')
+        listy[jmeno+'-tisk'] = svg(cislo, list_.replace('#E8487A', barva), paticka, '0 0 720 1012')
+
+    def ze_sipky(i):
+        return kroky[i-1]
+
+    def shora(vrstvy, osy, sipky, zacatek=0):
+        kresba = skladacka(vrstvy, 0, 0, 1) + ohyb(0, 0, 1, *osy)
+        kresba += ''.join(ohni(*s) for s in sipky)
+        if zacatek < 20:
+            kresba = kresba.replace('stroke-width="1.3"', 'stroke-width="2.3"').replace('stroke-width="1.8"', 'stroke-width="3"')
+        return f'-113 {zacatek-6} 226 {309-zacatek}', kresba
+
+    def z_boku(vrstvy, zacatek):
+        delka = 297 - obrys(vrstvy)[0][1]
+        return ('0 0 280 150', bok(vrstvy, 265, 113, 1)
+                + ohyb(265, 113, 1, ((-delka, -25), (zacatek-delka, -25)))
+                + vyska(39, 88, 25, '2,5 cm') + ohni(115, 34, 115, 137, 45))
+
+    stred_listu = ('Vyznačte střed', 'Přeložte papír podélně napůl.', 'Uhlaďte ho a zase otevřete.', ze_sipky(1))
+    rohy_listu = ('Složte rohy', 'Přiložte oba horní rohy', 'ke středové čáře.', ze_sipky(2))
+    zam = KLUZAK_STAV
+    list_a4(83, 'kluzak', 'Kluzák se zámečkem', '#2F6FE0', prostorove(zam[4], 704, 50, .64, False), [
+        [stred_listu, rohy_listu,
+         ('Špičku dolů', 'Sklopte celý trojúhelník.', 'Hrot leží na středové čáře.',
+          shora(zam[1], [((-105,105),(105,105))], [(6,10,6,202,52)]))],
+        [('Nové rohy', 'Rohy spojte na středu', '2,5 cm nad hrotem.',
+          shora(zam[2], [ZAMEK[:2], [(-x,y) for x,y in ZAMEK[:2]]],
+                [(s*97,113,s*8,180,s*22) for s in (-1,1)], 105)),
+         ('Zámeček', 'Volnou špičku přehněte', 'nahoru přes oba rohy.',
+          shora(zam[3], [ZAMEK_OSA], [(0,210,0,2 * ZAMEK_Y - 210,-40)], 105)),
+         ('Zámek venku', 'Otočte list zámečkem dolů.', 'Zvedněte půlky k sobě.',
+          shora(otoc(zam[4]), [((0,105),(0,297))], [(-92,235,-7,235,38),(92,235,7,235,-38)], 105))],
+        [('Ohněte křídla', 'Na obou stranách ohněte křídla dolů.', 'Hřbet nechte vysoký 2,5 cm.', z_boku(zam[4], 188)),
+         ('Rozevřete křídla', 'Zvedněte křídla do mírného V. Zezadu', 'ověřte, že jsou obě stejně vysoko.',
+          ('0 0 300 185', prostorove(zam[4], 270, 69, 1.06, False)
+           + text(12,164,'Zezadu',14,650) + letadlo_zezadu(184,158)))],
+    ])
+
+    list_a4(84, 'tryskac', 'Tryskáč', '#A06B38', prostorove(TR_S4,703,52,.65,True,konce=TR_KONCE,rub=TR_Z4), [
+        [stred_listu, rohy_listu, ('Šikmé okraje', 'Přiložte je znovu ke středu.', 'Všechny ohyby uhlaďte.', ze_sipky(3))],
+        [('Otupte špičku', 'Přehněte 1 cm špičky dolů,', 'ať nepíchá.', ze_sipky(4)),
+         ('Špičku dozadu', 'Otočte list. Přiložte špičku', 'k zadnímu okraji.',
+          shora(TR_Z1, [((-64,TR_F),(64,TR_F))], [(0,16,0,289,63)], 10)),
+         ('Nové rohy', 'Otočte list. Nové horní rohy', 'přiložte ke středu.',
+          shora(TR_S2, [((0,TR_F),(s*105,TR_F+105)) for s in (-1,1)],
+                [(s*58,160,s*6,211,s*24) for s in (-1,1)], TR_F))],
+        [('Špičku dopředu', 'Otočte list. Ohněte špičku', 'tam, kde vyčnívá zpod rohů.',
+          shora(TR_Z3, [((-45,TR_V),(45,TR_V))], [(0,291,0,169,-36)], TR_F)),
+         ('Sklady dovnitř', 'Otočte list sklady nahoru.', 'Přeložte ho v půli k sobě.',
+          shora(TR_S4, [((0,TO[0][1]),(0,297))], [(-84,266,82,266,48)], TO[0][1])),
+         ('Křídla dolů', 'Na obou stranách nechte', 'hřbet vysoký 2,5 cm.', z_boku(TR_Z4,147))],
+        [('Rozevřete křídla', 'Uchopte hřbet zespodu. Křídla rozevřete', 'do mírného V a srovnejte je.',
+          ('0 0 285 132', prostorove(TR_S4,260,62,1.02,True,rub=TR_Z4))),
+         ('Konce nahoru', 'Na krajích ohněte nahoru 1,5 cm široký', 'proužek. Tryskáč házejte jen rukou.',
+          ('0 0 302 143', kridla_shora(TR_S4,75,-62,.66,do=TK)
+           + kridla_shora([(telo_obrysu(TO), True)],75,-62,.66,od=TK,barva='#FBD9B0')
+           + ohyb(75,-62,.66,*(((s*66,243),(s*66,297)) for s in (-1,1)))
+           + tryskac_zezadu(225,74) + text(225,119,'Zezadu',15,650,'middle')))],
+    ])
+
+    def krouzek(x, y, r):
+        return (f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.49}" fill="{PAPIR_RUB}" stroke="{inkoust}" stroke-width="1.6"/>'
+                + f'<ellipse cx="{x}" cy="{y+25}" rx="{r}" ry="{r*.49}" fill="white" stroke="{inkoust}" stroke-width="1.6"/>'
+                + f'<path d="M{x-r} {y}v25a{r} {r*.49} 0 0 0 {2*r} 0v-25a{r} {r*.49} 0 0 1 {-2*r} 0" fill="{modra}" stroke="{inkoust}" stroke-width="1.6"/>'
+                + f'<rect x="{x-9}" y="{y+.49*r-3}" width="18" height="31" fill="#FFE4A9" stroke="#996129"/>')
+
+    list_a4(85, 'krouzky', 'Kroužkový kluzák', '#C26712', krouzkovy(526,89,8.5), [
+        [('Vystřihněte dva proužky', 'Oba jsou široké 2,5 cm. Kratší měří 13 cm,', 'delší 25 cm.',
+          ('0 0 328 190', f'<rect x="53" y="46" width="130" height="25" fill="{modra}" stroke="{inkoust}"/>'
+           + f'<rect x="53" y="136" width="250" height="25" fill="{PAPIR_RUB}" stroke="{inkoust}"/>'
+           + dim_h(53,183,24,'13 cm') + dim_h(53,303,114,'25 cm')
+           + vyska(28,46,25,'2,5 cm') + vyska(28,136,25,'2,5 cm'))),
+         ('Slepte kroužky', 'Proužky stočte. Konce nechte asi 1 cm', 'přes sebe a přelepte je izolepou.',
+          ('0 0 310 180', krouzek(63,80,40)+krouzek(208,80,80)+text(63,170,'Přední',15,650,'middle')+text(208,170,'Zadní',15,650,'middle')))],
+        [('Přilepte je na brčko', 'Oba kroužky stojí nad brčkem. Přilepte je', 'izolepou na konce, malý dopředu.',
+          ('0 0 330 210', krouzkovy(20,147,13)+dim_h(20,280,185,'aspoň 18 cm')+dalsi(307,148)+text(306,129,'letí',14,650,'middle'))),
+         ('Zkontrolujte je zezadu', 'Oba kroužky srovnejte nad brčkem.', 'Házejte malým kroužkem dopředu.',
+          ('0 0 300 212', f'<g stroke="{inkoust}" fill="none" stroke-width="3"><circle cx="150" cy="96" r="87"/>'
+           '<circle cx="150" cy="139.5" r="43.5"/></g><circle cx="150" cy="191" r="7" stroke="#2F6FE0" stroke-width="3" fill="white"/>'
+           '<path d="M150 0V205" stroke="#7186A2" stroke-dasharray="4 4" stroke-width="1.5"/>'))],
+    ], 'Papír, brčko, izolepa, nůžky a pravítko')
+    return listy
+
+
+NAKRESY.update(tisk_letadel())

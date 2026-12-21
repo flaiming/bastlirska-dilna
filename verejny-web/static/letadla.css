@@ -1,11 +1,18 @@
-/* Interaktivní skládání papírových letadel */
-[data-letadlo] { margin-bottom: 14px; }
-[data-letadlo] dialog {
+/* Interaktivní návody na letadla a prak */
+:is([data-letadlo], [data-prak]) { margin-bottom: 14px; }
+:is([data-letadlo], [data-prak]) dialog {
   width: min(1120px, 96vw); max-width: none; max-height: 96dvh;
   background: white; color: inherit; padding: 0; border: 0; border-radius: 14px;
 }
-[data-letadlo] dialog::backdrop { background: rgb(12 26 50 / 76%); }
-body:has([data-letadlo] dialog[open]) { overflow: hidden; }
+:is([data-letadlo], [data-prak]) dialog::backdrop { background: rgb(12 26 50 / 76%); }
+body:has(:is([data-letadlo], [data-prak]) dialog[open]) { overflow: hidden; }
+@media screen {
+  /* Vlastní pokus s porovnáním doletu zůstane i pod animací. */
+  [data-prak]:not([hidden]) ~ .steps { margin-top: 24px; }
+  [data-prak]:not([hidden]) ~ .steps > li:has(.diagram),
+  [data-prak]:not([hidden]) ~ .steps > li::before { display: none; }
+  [data-prak]:not([hidden]) ~ .steps > li { display: block; padding: 0; }
+}
 .fold-player { border-radius: 12px; background: var(--paper); overflow: hidden; }
 .fold-stage {
   position: relative; height: clamp(310px, min(52vh, 96vw), 500px);
@@ -72,7 +79,7 @@ dialog .fold-stage { height: max(240px, calc(94dvh - 200px)); }
   .fold-next { justify-self: end; }
 }
 @media print {
-  [data-letadlo], .letadlo-pdf, .navod:has([data-letadlo]) > :is(h2, .materials) { display: none; }
+  [data-letadlo], [data-prak], .letadlo-pdf, .navod:has([data-letadlo]) > :is(h2, .materials) { display: none; }
   .navod:has([data-letadlo]) { padding: 0; border-top: 0; }
   .navod .jen-tisk .diagram { margin: 0; padding: 0; max-width: none; }
 }

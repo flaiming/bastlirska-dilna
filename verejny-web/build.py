@@ -9,6 +9,7 @@ ukáže obrázky s odkazy a postup se stejným #id dostane svou barvu, oddělen�
 V galerii může být i video `- jmeno.mp4: popisek` (krátké video se zvukem, pouští se kliknutím, připraví ji make video).
 V textu: ### podnadpis, > tip nebo poznámka, ![popisek](fotka.jpg), {{nakres jmeno}}, {{model ...}}, {{stahnout ...}}.
 {{skladani jmeno}} vloží interaktivní 3D návod a tiskový list letadla.
+{{prak}} před prvním krokem přidá 3D návod, původní postup zůstane pro tisk.
 {{tisk soubor | Nadpis | nakres nakres}} dá tlačítko na PDF /tisk/soubor.pdf: jedna strana A4 s nadpisem a nákresy pod sebou
 (jeden nákres je na stránce dvakrát, A4 se rozstřihne napůl),
 třeba nápověda k zapojení, kterou si vedoucí vytiskne pro každého.
@@ -125,13 +126,13 @@ def stahnout(soubor, nazev, popis, hlavni):
             f'<span><strong>{nazev}</strong><small>{popis}</small></span></a>')
 
 
-TISKY = {}  # soubor: HTML jedné stránky, naplní se při vykreslování lekcí
+TISKY = {}  # soubor: (HTML, počet stran), naplní se při vykreslování lekcí
 
 
-def tisk_listu(soubor, nadpis, obsah):
-    TISKY[soubor] = obsah
+def tisk_listu(soubor, nadpis, obsah, stran=1):
+    TISKY[soubor] = (obsah, stran)
     return (f'<a class="dl dl-alt" href="/tisk/{soubor}.pdf" download>{IKONA}'
-            f'<span><strong>{nadpis}</strong><small>PDF na tisk, A4, 1 strana</small></span></a>')
+            f'<span><strong>{nadpis}</strong><small>PDF na tisk, A4, {stranky(stran)}</small></span></a>')
 
 
 def tisk(soubor, nadpis, nakresy):
@@ -266,7 +267,7 @@ def rozcestnik(nadpis, text):
     return f'<section class="after rozcestnik">\n<h2>{nadpis}</h2>\n<ul>\n{karty}</ul>\n</section>'
 
 
-def postup(nadpis, id_, potreby, kroky, barva, navod=False):
+def postup(nadpis, id_, potreby, kroky, barva, navod=False, bezpecnost=''):
     uvod, *kroky = re.split(r'^### ', kroky, flags=re.M)
     polozky = ''
     for krok in kroky:
@@ -275,9 +276,14 @@ def postup(nadpis, id_, potreby, kroky, barva, navod=False):
     seznam = f'<ol class="steps">\n{polozky}</ol>' if polozky else ''
     id_ = f' id="{id_}"' if id_ else ''
     if navod:
-        return (f'<section class="howto navod"{id_} style="--c: var(--{barva})">\n<h2>{nadpis}</h2>\n'
-                f'<aside class="materials">\n<h3>{potreby[0]}</h3>\n{md(potreby[1], citace="note")}\n</aside>\n'
-                f'<div>\n{md(uvod, p="section-lead")}\n{seznam}\n</div>\n</section>')
+        zacatek = (f'<section class="howto navod"{id_} style="--c: var(--{barva})">\n<h2>{nadpis}</h2>\n'
+                   f'<aside class="materials">\n<h3>{potreby[0]}</h3>\n{md(potreby[1], citace="note")}\n</aside>\n<div>\n')
+        konec = f'\n{seznam}\n</div>\n</section>'
+        if uvod.strip() == '{{prak}}':
+            odkaz = tisk_listu('prak', 'Vytisknout návod na prak', zacatek + konec + bezpecnost, 2)
+            return (zacatek + '<div id="prak-3d" hidden data-prak></div>'
+                    + f'<div class="letadlo-pdf">{odkaz}</div>' + konec)
+        return zacatek + md(uvod, p="section-lead") + konec
     return (f'<div class="howto"{id_}>\n<aside class="materials">\n<h2>{potreby[0]}</h2>\n'
             f'{md(potreby[1], citace="note")}\n</aside>\n'
             f'<div>\n<h2>{nadpis}</h2>\n{md(uvod, p="section-lead")}\n<ol class="steps" style="--c: var(--{barva})">\n{polozky}</ol>\n</div>\n</div>')
@@ -350,10 +356,13 @@ def stranka_lekce(lekce, predchozi, dalsi, pocet_stran=None):
     navigace = (f'<nav class="next" aria-label="Další lekce">\n{sipka(predchozi, "Předchozí lekce", "prev")}\n'
                 f'<a class="home" href="/">Zpět na přehled</a>\n{sipka(dalsi, "Další lekce", "nxt")}\n</nav>\n')
 
-    if '{{skladani ' in lekce['telo']:
+    if '{{prak}}' in lekce['telo']:
+        obsah.append('<script src="/prak.js" defer></script>')
+    if '{{skladani ' in lekce['telo'] or '{{prak}}' in lekce['telo']:
         obsah.append('<link rel="stylesheet" href="/letadla.css"><script src="/letadla.js" defer></script>')
     telo = []
     potreby = None
+    bezpecnost = ''
     barvy = {}   # barvy samostatných návodů podle rozcestníku
     for i, (nadpis, druh, id_, text) in enumerate(casti):
         if druh == 'galerie':
@@ -361,12 +370,14 @@ def stranka_lekce(lekce, predchozi, dalsi, pocet_stran=None):
         elif druh == 'potreby':
             potreby = (nadpis, text)
         elif druh == 'postup':
-            telo.append(postup(nadpis, id_, potreby, text, barvy.get(id_, lekce['barva']), id_ in barvy))
+            telo.append(postup(nadpis, id_, potreby, text, barvy.get(id_, lekce['barva']), id_ in barvy, bezpecnost))
         elif druh == 'rozcestnik':
             barvy = {n[0]: n[1] for n in navody_z_rozcestniku(text)}
             telo.append(rozcestnik(nadpis, text))
         else:
             telo.append(oddil(nadpis, druh, id_, text, navigace if i == len(casti) - 1 else ''))
+            if druh == 'bezpecnost':
+                bezpecnost = telo[-1]
     obsah.append('<div class="wrap">\n' + '\n'.join(telo) + '\n</div>')
     return stranka(
         titulek=f'{lekce["nazev"]} – Bastlířská dílna',
@@ -543,19 +554,19 @@ h1 { font-size: 26pt; margin: 1mm 0 4mm; }
 
 
 def vytvor_tisky():
-    """Samostatné tiskové listy uloží do tisk/*.pdf, každý na jednu stranu A4."""
+    """Samostatné tiskové listy uloží do tisk/*.pdf a zkontroluje počet stran."""
     if not TISKY:
         return
     slozka = VYSTUP / 'tisk'
     slozka.mkdir()
     with chrome() as spust:
-        for soubor, obsah in TISKY.items():
+        for soubor, (obsah, ocekavano) in TISKY.items():
             html, pdf = slozka / f'{soubor}.html', slozka / f'{soubor}.pdf'
             html.write_text(TISK.replace('{obsah}', obsah))
             spust(f'/tisk/{soubor}.html', '--no-pdf-header-footer', f'--print-to-pdf={pdf}')
             html.unlink()
-            if (stran := len(re.findall(rb'/Type\s*/Page[^s]', pdf.read_bytes()))) != 1:
-                raise SystemExit(f'{pdf.name} má {stran} strany, má mít jednu')
+            if (stran := len(re.findall(rb'/Type\s*/Page[^s]', pdf.read_bytes()))) != ocekavano:
+                raise SystemExit(f'{pdf.name} má {stranky(stran)}, má mít {stranky(ocekavano)}')
 
 
 # --- náhledy pro sdílení na sociálních sítích, 1200 × 630 jako u Facebooku ---

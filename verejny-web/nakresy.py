@@ -1459,7 +1459,6 @@ def sipka_bok(x, y, m, hacek=True):
         t += (f'<path d="M{x - 6 * m:.1f} {y - 2.5 * m:.1f} L{x} {y - 2.5 * m:.1f} Q{x + 4 * m:.1f} {y - 1.5 * m:.1f} {x + 3 * m:.1f} {y + 2.5 * m:.1f} '
               f'Q{x + 1 * m:.1f} {y + 4 * m:.1f} {x - 13 * m:.1f} {y + 6 * m:.1f}" fill="none" stroke="#5F6B7A" stroke-width="1.8" stroke-linecap="round"/>')
     return t
-Z = 4.6   # detail špičky, px/mm
 def sponka(x, y, m, odehnuta=True, otocena=True, uvnitr=''):
     """Kancelářská sponka, přední ohyb vpravo; dlouhý drát vede ve výšce y a u špičky letadla končí na x. m px/mm.
     odehnuta = vnější nožka rozevřená do háčku, otocena = vnitřní očko překlopené nad dlouhý drát. uvnitr = styl schované části."""
@@ -1471,24 +1470,39 @@ def sponka(x, y, m, odehnuta=True, otocena=True, uvnitr=''):
     nozka = (f'M{b(0, 0)} L{b(-1.5, 0)} Q{b(-5.5, -.4)} {b(-5, -3.2)} Q{b(-4.4, -5.1)} {b(0, -6)} L{b(15.5, -9.2)}' if odehnuta else
              f'M{b(0, 0)} A{2.9 * m:.1f} {2.9 * m:.1f} 0 0 1 {b(0, -5.8)} L{b(15.5, -5.8)}')
     return f'<path d="{ocko}" {drat} {uvnitr}/><path d="{nozka}" {drat}/>'
-SY = 222   # spodek hřbetu v nákresu háčku
+def detail_spicky(x, y, m, sirka, otevrena):
+    """Pohled do špičky. Obě půlky se potkávají v nepřerušeném spodním ohybu."""
+    h = 10 * T225 * m
+    okraj = h + sirka * T225
+    papir = (f'<path d="M{x-sirka} {y}v{-okraj:.1f}L{x} {y-h:.1f}V{y}Z" '
+             f'fill="{PAPIR_RUB}" stroke="#1B2B4B" stroke-width="1.3"/>')
+    if otevrena:
+        papir += (f'<path d="M{x-sirka} {y}H{x}l-6 {h*.45:.1f}L{x-sirka} {y+okraj*.45:.1f}Z" '
+                  'fill="#E1EFFF" stroke="#1B2B4B" stroke-width="1.3"/>')
+    return papir
+
 NAKRESY['vlastovka-hacek'] = svg(52,
     sponka(88, 58, 3.1, False, False)
     + sponka(206, 58, 3.1, True, False) + ohni(150, 70, 150, 94, -8)
     + sponka(324, 58, 3.1) + ohni(258, 70, 258, 42, 14)
     + krok(14, 14, 'A', 'malá', 'sponka') + krok(129, 14, 'B', 'vnější nožku', 'odehnout') + krok(246, 14, 'C', 'očko otočit', 'nahoru')
     + '<line x1="14" y1="104" x2="350" y2="104" stroke="#C9D2DE" stroke-width="1"/>'
-    # špička letadla
-    + f'<clipPath id="vyrez"><rect x="96" y="112" width="240" height="140"/></clipPath><g clip-path="url(#vyrez)">{bok(SIPKA_STAV[3], 306, SY, Z, HRBET, hladky=True)}</g>'
-    + f'<rect x="{306 - 18 * Z:.1f}" y="{SY - 6.8 * Z:.1f}" width="{11 * Z:.1f}" height="{6.5 * Z:.1f}" fill="#F3E3A8" opacity=".8" stroke="#C9A93A" stroke-width="1" stroke-dasharray="4 3"/>'
-    + sponka(306, SY - .9 * Z, Z, uvnitr='opacity=".55"')
-    + f'<circle cx="{306 + 2.6 * Z:.1f}" cy="{SY + 1.2 * Z:.1f}" r="4" fill="{GUMA}"/>'
-    + note(306 - 18.4 * Z, SY - 6 * Z, 190, 176, 'páska', 'end')
-    + note(306 - 5 * Z, SY - 5.6 * Z, 284, 138, 'očko uvnitř hřbetu', 'middle')
-    + note(306 - 8 * Z, SY + 8.6 * Z, 226, 276, 'háček míří dozadu', 'middle')
-    + f'<text class="hint" x="106" y="{SY - 8}">hřbet</text><text class="hint" x="300" y="{SY + 14}" text-anchor="end">špička</text>',
-    'Nahoře ohýbání sponky, dole špička letadla z boku. Očko se zalepí mezi obě půlky hřbetu. Růžová tečka je gumička.',
-    '0 0 356 288')
+    + krok(14, 122, 'D', 'rozevřít a zasunout', 'očko zepředu')
+    + detail_spicky(85, 193, 2.5, 70, True) + sponka(155, 191, 2.5)
+    + ohni(129, 165, 84, 175, 8)
+    + krok(194, 122, 'E', 'přilepit očko uvnitř')
+    + detail_spicky(315, 200, 3.6, 109, True) + sponka(315, 197, 3.6)
+    + '<rect x="250" y="176" width="36" height="23" fill="#FFE6A1" opacity=".9" stroke="#BD913F"/>'
+    + note(276, 176, 304, 148, 'páska', 'middle')
+    + '<line x1="14" y1="241" x2="350" y2="241" stroke="#C9D2DE" stroke-width="1"/>'
+    + krok(14, 261, 'F', 'zavřít', 'vlaštovku')
+    + detail_spicky(233, 314, 4, 116, False)
+    + sponka(233, 310.6, 4, uvnitr='visibility="hidden"')
+    + f'<circle cx="244" cy="320" r="4" fill="{GUMA}"/>'
+    + note(179, 346, 138, 339, 'háček dozadu', 'end')
+    + note(244, 320, 273, 295, 'gumička', odstup=6),
+    'Očko leží nad spodním ohybem. Po zavření jsou očko i páska uvnitř papíru, venku zůstane jen háček.',
+    '0 0 356 357')
 
 # prak: pruh kartonu přeložený v půli, nahoře mezi rameny vložené U. Rozměry v cm, letí se podél x, vršek je z = 0.
 PAS = 'fill="#F3E3A8" opacity=".85" stroke="#C9A93A" stroke-width="1"'
@@ -1562,13 +1576,13 @@ NAKRESY['prak'] = svg(53,
     + f'<path d="M247 {74 + .5 * RD} H214" {GUM}/>'
     + f'<rect x="234" y="74" width="{7 * RD}" height="{3.4 * RD:.1f}" {KAR}/><rect x="234" y="{74 + 3.4 * RD:.1f}" width="{7 * RD}" height="{2.6 * RD:.1f}" fill="#C9A066" stroke="#9C7442" stroke-width="1.5"/>'
     + f'<rect x="231" y="148" width="{7 * RD + 6}" height="8" rx="2" fill="{GUMA}"/><path d="M234 156 V172 M{234 + 7 * RD} 156 V172" stroke="#9C7442" stroke-width="1.5"/>'
-    + f'<line x1="247" y1="74" x2="247" y2="{74 + .5 * RD}" stroke="#1B2B4B" stroke-width="2"/><circle cx="247" cy="{74 + .5 * RD + 1}" r="5" fill="{GUMA}"/>'
     + f'<rect x="231" y="69" width="34" height="17" {PAS}/>'
+    + f'<line x1="247" y1="74" x2="247" y2="{74 + .5 * RD}" stroke="#1B2B4B" stroke-width="2"/><circle cx="247" cy="{74 + .5 * RD + 1}" r="5" fill="{GUMA}"/>'
     + dim_h(234, 247, 60, '1 cm')
-    + note(266, 72, 280, 48, 'přelepit') + '<text class="lbl" x="284" y="65">páskou</text>'
+    + note(266, 72, 278, 48, 'nejdřív') + '<text class="lbl" x="282" y="65">páska</text>'
     + note(251, 86, 256, 104, 'uzel venku')
     + '<line x1="284" y1="134" x2="318" y2="134" stroke="#1B2B4B" stroke-width="2.5" marker-end="url(#sip{n})"/><text class="lbl" x="280" y="138" text-anchor="end">letí</text>',
-    'Hotový prak. Zářezy jsou vzadu a jen půl centimetru hluboké, aby byla gumička co nejvýš.',
+    'Nejdřív přelepte obě hrany. Potom nastřihněte pásku i karton do hloubky 0,5 cm a zasuňte gumičku.',
     '4 14 356 226')
 
 MS = 0.6   # px/mm v pohledech z boku

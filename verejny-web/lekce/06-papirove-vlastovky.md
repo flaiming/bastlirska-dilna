@@ -109,6 +109,8 @@ Každé letadlo hoďte třikrát, rovně a ne moc silně. Sledujte, co dělá: p
 
 ## Gumičkový prak {postup #prak}
 
+{{prak}}
+
 ### Nastříhejte díly
 
 Vystřihněte dva obdélníky. Vlnky uvnitř kartonu mají vést napříč přes dlouhý pruh, pak se snadno ohne. Jednu gumičku rozstřihněte a na obou koncích udělejte uzel.
@@ -123,13 +125,15 @@ Dlouhý pruh přeložte v půli. Malý díl ohněte do tvaru U, vložte ho nahor
 
 ### Přidejte gumičku
 
-Na každé straně nastřihněte shora zářez půl centimetru hluboký, 1 cm od zadního okraje. Stříhejte obě vrstvy kartonu naráz. Do zářezů zasuňte gumičku tak, aby uzly zůstaly venku, a přelepte je páskou.
+Nejdřív vzadu přelepte obě horní hrany páskou. Pak 1 cm od zadního okraje nastřihněte shora pásku i obě vrstvy kartonu do hloubky 0,5 cm. Teprve potom zasuňte gumičku do zářezů. Uzly zůstanou venku.
 
 {{nakres prak}}
 
 ### Dejte do špičky háček
 
-Malé kancelářské sponce odehněte vnější nožku, vznikne háček. Vnitřní očko otočte na druhou stranu, sponka pak vypadá trochu jako písmeno S. Očko vložte do špičky mezi obě půlky hřbetu a zalepte ho páskou. Háček zůstane pod špičkou a míří dozadu. Gumička na něm při natažení drží a po výstřelu sama sklouzne.
+Malé kancelářské sponce odehněte vnější nožku. Vnitřní očko překlopte na druhou stranu, aby sponka připomínala písmeno S.
+
+Rozevřete vlaštovku podél hřbetu. Zepředu zasuňte očko do špičky těsně nad spodní ohyb. Přilepte ho páskou k vnitřní straně papíru a vlaštovku zavřete. Háček zůstane pod špičkou a míří dozadu.
 
 {{nakres vlastovka-hacek}}
 

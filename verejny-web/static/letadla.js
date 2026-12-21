@@ -1,7 +1,9 @@
 // Jednotky jsou mm. Každý přehrávač má vlastní čas, natočení i ovládání.
-document.querySelectorAll('[data-letadlo]').forEach(box => {
+document.querySelectorAll('[data-letadlo], [data-prak]').forEach(box => {
+  const prak = box.hasAttribute('data-prak');
+  if (prak && typeof navodPrak === 'undefined') return;
   const name = box.dataset.letadlo;
-  const paper = JSON.parse(box.dataset.sklady);
+  const paper = prak ? {} : JSON.parse(box.dataset.sklady);
   const title = box.closest('section').querySelector('h2').textContent;
   const sequences = {
     sipka: ['stred', 'rohy', 'okraje', 'spicka', 'trup', 'kridla', 'otevrit'],
@@ -10,9 +12,9 @@ document.querySelectorAll('[data-letadlo]').forEach(box => {
     krouzky: ['prouzky', 'stocit', 'prilepit', 'srovnat'],
   };
   const rings = name === 'krouzky';
-  const actions = ['start', ...sequences[name]];
+  const actions = prak ? Object.keys(navodPrak.steps) : ['start', ...sequences[name]];
   const last = actions.length - 1;
-  const steps = {
+  const steps = prak ? navodPrak.steps : {
     start: [title + ' krok za krokem', rings
       ? 'Připravte si brčko, papír, pravítko, nůžky a izolepu.'
       : 'Připravte si papír A4 a pravítko. Každý pohyb si můžete zastavit a zopakovat.'],
@@ -47,7 +49,7 @@ document.querySelectorAll('[data-letadlo]').forEach(box => {
   box.innerHTML = `
     <div class="fold-player" role="group" aria-label="${title} ve 3D">
       <div class="fold-stage">
-        <canvas tabindex="0" aria-label="3D model letadla. Otáčejte tažením nebo šipkami na klávesnici."></canvas>
+        <canvas tabindex="0" aria-label="3D model ${prak ? 'praku' : 'letadla'}. Otáčejte tažením nebo šipkami na klávesnici."></canvas>
         <div class="fold-bar">
           <strong></strong>
           <button type="button" class="fold-reset" aria-label="Vrátit původní pohled" title="Vrátit původní pohled">${replay}</button>
@@ -194,6 +196,7 @@ document.querySelectorAll('[data-letadlo]').forEach(box => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.lineJoin = ctx.lineCap = 'round';
+    if (prak) return navodPrak.draw(ctx, w, h, actions[step], progress, turn, tilt, ease);
     const action = actions[step || last], time = step ? progress : 1;
     if (rings) return drawRings(action, time, w, h);
 

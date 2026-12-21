@@ -39,7 +39,7 @@ Všechno z papíru A4. Nákresy jsou ve `verejny-web/nakresy.py`.
 
 1. Malé kancelářské sponce odehnout vnější nožku, vznikne háček.
 2. Vnitřní očko překlopit kolem dlouhého drátu na druhou stranu, sponka vypadá trochu jako S. Pro menší děti ohnout předem.
-3. Očko vložit do špičky mezi obě půlky hřbetu a zalepit páskou. Háček vede ze špičky ven a zpátky pod hřbet. **Háček je otevřený dozadu**, gumička tak při natažení drží a po výstřelu sklouzne.
+3. Rozevřít vlaštovku podél hřbetu, očko zasunout zepředu nad spodní ohyb, přilepit páskou zevnitř a vlaštovku zavřít. **Háček je otevřený dozadu**, gumička tak při natažení drží a po výstřelu sklouzne.
 
 **Zkušenost z 20. 12.:** původní zářez střižený do hřbetu gumičku sevřel a letadlo spadlo hned za prakem. Háček ze sponky je lepší, nic se nestříhá a sponka je zároveň závaží na špičku.
 
@@ -52,7 +52,7 @@ Vychází z prototypu z 20. 12. 2026, ten **střílí dobře**. Karton stojí na
 - **Tělo:** pruh vlnité lepenky 7 × 36 cm přeložený v půli, výška 18 cm. Vlnky napříč, pruh se pak snadno ohne.
 - **Žlábek:** kousek 7 × 8 cm ohnutý na 3 + 2 + 3 cm, vlnky rovnoběžně s ohyby. Vložit nahoru mezi ramena a přilepit páskou.
 - **Stažení:** gumička několikrát omotaná těsně pod žlábkem.
-- **Střílecí gumička 60 mm:** rozstřihnout a na obou koncích uzel. Zářezy 1 cm od zadního okraje a jen 0,5 cm hluboké, přes rameno i žlábek naráz. Uzly zůstanou venku, zářezy přelepit páskou.
+- **Střílecí gumička 60 mm** se rozstřihne a na obou koncích se udělá uzel. Obě horní hrany vzadu nejdřív zpevnit páskou. Pak 1 cm od zadního okraje nastřihnout pásku, rameno i žlábek naráz do hloubky 0,5 cm. Do zářezů zasunout gumičku, uzly zůstanou venku.
 - **Gumička co nejvýš:** na prototypu letadlo drhlo křídly o horní okraj. Když je gumička co nejvýš, zvedne ho a drhnout přestane.
 - **Krček:** pod žlábkem se prak při míření trochu ohýbá na strany, zásadní to není. Držet ho těsně pod žlábkem, prsty přes vázací gumičku. Kdyby to vadilo, přilepit přes krček po délce z každé strany kousek špejle.
 - **Střílení:** gumičku zaháknout za háček na špičce, letadlo chytit vzadu za hřbet, natáhnout asi 8 cm, zamířit do žlábku a pustit.
@@ -124,7 +124,7 @@ Spotřební na 20 sad (17 dětí a rezerva). Na 22. 12. stačí polovina.
 | 5–20 min | **Šipka:** skládají všichni najednou, krok po kroku. Vedoucí ukazuje na velkém papíru. |
 | 20–40 min | **Kluzák se zámečkem:** stejně. Rychlejší pomáhají sousedovi. Kdo je napřed, dělá kroužkový kluzák nebo tryskáč. |
 | 40–60 min | **Chodba, házení rukou a ladění:** sponka na špičku, ohnutý zadní okraj křídel. Vždy jen jedna změna, pak znovu hodit. |
-| 60–80 min | **Prak:** přeložit pruh, vlepit žlábek, stáhnout gumičkou, nastřihnout zářezy a zasunout gumičku s uzly. Do špičky letadla zalepit háček ze sponky. |
+| 60–80 min | **Prak** přeložit, vlepit žlábek, stáhnout gumičkou, zpevnit hrany páskou, nastřihnout zářezy a zasunout gumičku s uzly. Rozevřít letadlo, přilepit očko sponky zevnitř a zavřít. |
 | 80–110 min | **Chodba, střílení:** nejdřív z praku, pak každý jednou až dvakrát z rampy. Disciplíny: nejdál, nejdéle ve vzduchu, průlet obručí. |
 | 110–120 min | Úklid. Krátce: co letělo nejlíp z ruky a co z praku? Proč? |
 

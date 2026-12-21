@@ -40,6 +40,7 @@ Plán kombinuje mechaniku, elektřinu, jednoduché pohony a pokusy. Jde o zásob
 19. **Tepelní detektivové** – termokamera k mobilu: stopy a tajné zprávy teplem, sklo a igelit, lesklé věci, dílna pod kamerou (horký vrut, vrtačka v provozu), teplo z tření a chemie (ohřívač rukou, studicí sáček); soutěž „zachraň kostku ledu“ s izolanty.
 20. **Katapult ze špejlí a gumiček** – rám z kartonu, rameno na ose, gumička jako pružina; střelba papírových a alobalových koulí do kelímků, měnit vždy jen jednu věc.
 21. **Papírové vlaštovky, kluzáky a gumičkový prak** – skládání až čtyř letadel, ladění letu a vystřelování z kartonového praku a z rampy s kolíčkem; létá se na chodbě.
+22. **Převody a jeřáb: rychle, nebo silně?** – ozubená kola, naviják a jeřáb z vlastní 3D tištěné stavebnice Connect-a-Beam; počítání otáček, zvedání lahve s vodou, protizávaží. Připravuje téma 8.
 
 U vibrobotů stojí za vyzkoušení kartáčkový robot, robot na šikmých nožkách, kreslící varianta nebo jednoduchý 3D tištěný podvozek. Předtištěná základna může dětem usnadnit stavbu, ale prostor pro změny mají tvořit nožky, vyvážení a umístění motorku. Konkrétní podobu lekce ještě vybrat.
 

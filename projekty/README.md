@@ -25,5 +25,6 @@ Každé téma dostane vlastní kartu s funkčním návrhem, přípravou vedoucí
 | 19 | [Tepelní detektivové: termokamera, teplo a infračervené záření](19_tepelni_detektivove.md) | Návrh; lekce bez elektriky, zatím ne na web |
 | 20 | [Katapult ze špejlí a gumiček](20_katapult.md) | Návrh, prototyp nepostaven; po vlaštovkách |
 | 21 | [Papírové vlaštovky, kluzáky a gumičkový prak](21_papirove_vlastovky.md) | Návrh, prak vyzkoušen na prototypu, zbytek ne; skupina B 22. 12. 2026, skupina A 5. 1. 2027 |
+| 22 | [Převody a jeřáb ze stavebnice: rychle, nebo silně?](22_prevody_ze_stavebnice.md) | Návrh, naviják s převodem nepostaven; bez pájení a nákupu, záloha za katapult |
 
 Pro nové téma zkopírovat [šablonu](SABLONA.md), vybrat konkrétní funkční variantu a vyzkoušet ji před nákupem celé sady. Společné suroviny a nářadí vést v [nákupním základu](../NAKUPNI_ZAKLAD.md), aby se stejné věci nenakupovaly opakovaně. Množství pro konkrétní lekci zůstává v její kartě.

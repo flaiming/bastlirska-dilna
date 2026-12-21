@@ -4,6 +4,8 @@
 Lekce je jeden Markdown soubor: hlavička mezi --- a pod ní oddíly ## Nadpis {druh #id}.
 Druhy oddílů: galerie, princip, bezpecnost, potreby, postup, opravy, pribeh; bez druhu je obyčejný oddíl.
 Postupů může být víc, každý si vezme potřeby z oddílu těsně před sebou.
+Má-li lekce víc samostatných návodů, rozcestí je oddíl {rozcestnik} s řádky `- id | barva | nakres | Název | popis`:
+ukáže obrázky s odkazy a postup se stejným #id dostane svou barvu, oddělení a při tisku novou stránku.
 V galerii může být i video `- jmeno.mp4: popisek` (krátké video se zvukem, pouští se kliknutím, připraví ji make video).
 V textu: ### podnadpis, > tip nebo poznámka, ![popisek](fotka.jpg), {{nakres jmeno}}, {{model ...}}, {{stahnout ...}}.
 {{tisk soubor | Nadpis | nakres nakres}} dá tlačítko na PDF /tisk/soubor.pdf: jedna strana A4 s nadpisem a nákresy pod sebou
@@ -234,13 +236,29 @@ def oddil(nadpis, druh, id_, text, konec=''):
     return f'<section class="after"{id_}>\n<h2>{nadpis}</h2>\n{obsah}\n{konec}</section>'
 
 
-def postup(nadpis, id_, potreby, kroky, barva):
+def navody_z_rozcestniku(text):
+    """Řádky rozcestníku: [(id, barva, nakres, název, popis)]."""
+    return [[x.strip() for x in r[2:].split('|')] for r in text.strip().splitlines() if r.startswith('- ')]
+
+
+def rozcestnik(nadpis, text):
+    karty = ''.join(
+        f'<li style="--c: var(--{barva})"><a href="#{id_}">{NAKRESY[nakres]}<strong>{nazev}</strong><span>{popis}</span></a></li>\n'
+        for id_, barva, nakres, nazev, popis in navody_z_rozcestniku(text))
+    return f'<section class="after rozcestnik">\n<h2>{nadpis}</h2>\n<ul>\n{karty}</ul>\n</section>'
+
+
+def postup(nadpis, id_, potreby, kroky, barva, navod=False):
     uvod, *kroky = re.split(r'^### ', kroky, flags=re.M)
     polozky = ''
     for krok in kroky:
         nazev, _, text = krok.partition('\n')
         polozky += f'<li>\n<div>\n<h3>{nazev.strip()}</h3>\n{md(text)}\n</div>\n</li>\n'
     id_ = f' id="{id_}"' if id_ else ''
+    if navod:
+        return (f'<section class="howto navod"{id_} style="--c: var(--{barva})">\n<h2>{nadpis}</h2>\n'
+                f'<aside class="materials">\n<h3>{potreby[0]}</h3>\n{md(potreby[1], citace="note")}\n</aside>\n'
+                f'<div>\n{md(uvod, p="section-lead")}\n<ol class="steps">\n{polozky}</ol>\n</div>\n</section>')
     return (f'<div class="howto"{id_}>\n<aside class="materials">\n<h2>{potreby[0]}</h2>\n'
             f'{md(potreby[1], citace="note")}\n</aside>\n'
             f'<div>\n<h2>{nadpis}</h2>\n{md(uvod, p="section-lead")}\n<ol class="steps" style="--c: var(--{barva})">\n{polozky}</ol>\n</div>\n</div>')
@@ -315,13 +333,17 @@ def stranka_lekce(lekce, predchozi, dalsi, pocet_stran=None):
 
     telo = []
     potreby = None
+    barvy = {}   # barvy samostatných návodů podle rozcestníku
     for i, (nadpis, druh, id_, text) in enumerate(casti):
         if druh == 'galerie':
             obsah.append(galerie(text))
         elif druh == 'potreby':
             potreby = (nadpis, text)
         elif druh == 'postup':
-            telo.append(postup(nadpis, id_, potreby, text, lekce['barva']))
+            telo.append(postup(nadpis, id_, potreby, text, barvy.get(id_, lekce['barva']), id_ in barvy))
+        elif druh == 'rozcestnik':
+            barvy = {n[0]: n[1] for n in navody_z_rozcestniku(text)}
+            telo.append(rozcestnik(nadpis, text))
         else:
             telo.append(oddil(nadpis, druh, id_, text, navigace if i == len(casti) - 1 else ''))
     obsah.append('<div class="wrap">\n' + '\n'.join(telo) + '\n</div>')

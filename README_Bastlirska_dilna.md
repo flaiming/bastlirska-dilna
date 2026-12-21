@@ -39,6 +39,7 @@ Plán kombinuje mechaniku, elektřinu, jednoduché pohony a pokusy. Jde o zásob
 18. **Vlastní plošný spoj** – dvě lekce: kreslení na cuprexit, leptání (vedoucí), pájení blikače nebo světýlka (rozvíjí téma 11).
 19. **Tepelní detektivové** – termokamera k mobilu: stopy a tajné zprávy teplem, sklo a igelit, lesklé věci, dílna pod kamerou (horký vrut, vrtačka v provozu), teplo z tření a chemie (ohřívač rukou, studicí sáček); soutěž „zachraň kostku ledu“ s izolanty.
 20. **Katapult ze špejlí a gumiček** – rám z kartonu, rameno na ose, gumička jako pružina; střelba papírových a alobalových koulí do kelímků, měnit vždy jen jednu věc.
+21. **Papírové vlaštovky, kluzáky a gumičkový prak** – skládání až čtyř letadel, ladění letu a vystřelování z kartonového praku a z rampy s kolíčkem; létá se na chodbě.
 
 U vibrobotů stojí za vyzkoušení kartáčkový robot, robot na šikmých nožkách, kreslící varianta nebo jednoduchý 3D tištěný podvozek. Předtištěná základna může dětem usnadnit stavbu, ale prostor pro změny mají tvořit nožky, vyvážení a umístění motorku. Konkrétní podobu lekce ještě vybrat.
 
@@ -140,10 +141,10 @@ Protože se skupiny střídají, je užitečné vést u každého tématu stav *
 | 2 | Věž a most ze špaget | Odučeno; jen věže |
 | 3 | [Elektrická dílna I: drátěný hlavolam](projekty/06_drateny_hlavolam.md) | Skupina A 3. 11.: nestihlo se, dokončí 1. 12. Skupina B na dvě lekce: 10. 11. jen pájení obvodu (baterie, vypínač, bzučák), 24. 11. dráha a kompletace. |
 | 4 | [Vibrobot](projekty/05_vibracni_robot.md) | Kartáčkový robot; pájení vodičů k motorku a vypínači. Posouvá se podle toho, kdy skupiny dodělají hlavolam. |
-| 5–7 | Podle hlasování | Po vibrobotovi: [katapult](projekty/20_katapult.md). Původní návrh: 5 něco bez elektriky (balónky, kytara), 6 [Součástky I: svítící ozdoba](projekty/15_soucastky_led_a_odpor.md) na začátku prosince, 7 podle hlasování. Elektrická linka (16–18, alarm, 555) pokračuje ve 2. pololetí. |
+| 5–7 | Podle hlasování | 5 [papírové vlaštovky a prak](projekty/21_papirove_vlastovky.md): skupina B 22. 12., skupina A 5. 1. Potom [katapult](projekty/20_katapult.md). Původní návrh: 5 něco bez elektriky (balónky, kytara), 6 [Součástky I: svítící ozdoba](projekty/15_soucastky_led_a_odpor.md) na začátku prosince, 7 podle hlasování. Elektrická linka (16–18, alarm, 555) pokračuje ve 2. pololetí. |
 
 ## Termíny do konce 1. pololetí
 
-Úterky 20. 10. 2026 – 26. 1. 2027 bez 17. 11. (státní svátek) a 29. 12. (vánoční prázdniny): **13 termínů**, tedy 6–7 na skupinu podle toho, jak se po vynechaném týdnu posune střídání. 22. 12. je ještě školní den, ale ověřit, zda kroužek proběhne. Termíny prázdnin ověřit ve školním kalendáři.
+Úterky 20. 10. 2026 – 26. 1. 2027 bez 17. 11. (státní svátek) a 29. 12. (vánoční prázdniny): **13 termínů**, tedy 6–7 na skupinu podle toho, jak se po vynechaném týdnu posune střídání. 22. 12. kroužek proběhne (skupina B). Termíny prázdnin ověřit ve školním kalendáři.
 
-_Aktualizováno: 3. 11. 2026. Původně: 29. 9. 2026. Dokument zachycuje dosavadní rozhodnutí a odděluje je od pracovních odhadů._
+_Aktualizováno: 20. 12. 2026. Původně: 29. 9. 2026. Dokument zachycuje dosavadní rozhodnutí a odděluje je od pracovních odhadů._

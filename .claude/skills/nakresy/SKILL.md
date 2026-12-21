@@ -25,7 +25,8 @@ Nákresy čtou děti zhruba od 8 let a jejich rodiče. Mají ukázat, jak věc p
   - baterie `clanek` a pružinka `pruzinka`, držák na dvě tužkové baterie `drzak_2aa`;
   - krokosvorka `krokosvorka`, třetí ruka `treti_ruka`;
   - motorek `motor_bok`, odpor `odpor_svisle`;
-  - věž ze špaget: `spag`, `kulicka`, `paska`.
+  - věž ze špaget: `spag`, `kulicka`, `paska`;
+  - skládání papíru: `prehyb` a `prehyb_oba` spočítají další stav papíru (mm) z předchozího, `skladacka` ho nakreslí, `bok`, `zeshora` a `prostorove` hotové letadlo, `ohyb` čára ohybu, `ohni` oblouková šipka, `krok` písmeno obrázku, `otoc` otočí složený papír na druhou stranu a `otocit` nakreslí k tomu značku.
 
 ## Postup
 
@@ -75,6 +76,7 @@ Co uživatel na dřívějších nákresech opravoval. Berte to jako příklady t
   - háčky jsou do sebe zaháknuté;
   - třetí ruka má dvě části ramene a drát drží jedna krokosvorka;
   - šipka na hrot páječky končí kousek před špičkou, aby byla špička vidět.
+- **Skládání papíru:** ujasněte si, jestli se překládá k sobě, nebo od sebe. Podle toho jsou sklady vidět zvenku, nebo jen uvnitř. Na konci vždy ukažte hotový výrobek prostorově, ne jen poslední ohyb.
 - **Volné stavby** (věž, most): nákres ukazuje princip, jak stavět, ne hotový tvar. Nechte prostor pro fantazii dětí.
 
 ## Styl

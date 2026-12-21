@@ -3,7 +3,7 @@
 **Stav:** návrh; prototyp nepostaven. Rozměry jsou spočítané na papíře, ověřit na prototypu před lekcí.  
 **Pro koho:** 3.–5. třída; skupina A 9 dětí, skupina B 8 dětí, obvykle chybí 1–2  
 **Délka:** přibližně 120 minut  
-**Kdy:** termín upřesníme, po vibrobotovi  
+**Kdy:** termín upřesníme, po vlaštovkách (karta 21)  
 **Co si děti odnesou:** vlastní katapult se spouští z kolíčku a provázku (bez střeliva, kuličky si udělají doma z papíru nebo alobalu)
 
 ## Cíl a princip
